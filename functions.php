@@ -67,6 +67,14 @@ add_action( 'wp_enqueue_scripts', 'code_crafted_styles' );
 add_action( 'enqueue_block_editor_assets', 'code_crafted_styles' );
 
 /**
+ * Small front-end script: header scroll state and the search keyboard shortcut.
+ */
+function code_crafted_scripts() {
+	wp_enqueue_script( 'code-crafted-ui', get_theme_file_uri( 'assets/js/ui.js' ), array(), CODE_CRAFTED_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+}
+add_action( 'wp_enqueue_scripts', 'code_crafted_scripts' );
+
+/**
  * Register the theme's dynamic block.
  */
 function code_crafted_register_blocks() {
