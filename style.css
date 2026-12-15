@@ -201,7 +201,6 @@ body.home main > :first-child::before, .cc-hero-pattern::before {
 
 /* Brand full stop: a blue period after the page's main heading (or any .has-stop). */
 body.home main h1::after, .has-stop::after { content: "."; color: var(--wp--preset--color--primary); }
-body.home main h1:has(+ *)::after { content: "."; }
 
 /* Navigation: soft pill on hover/current, with a blue dot that slides in. */
 .site-header .wp-block-navigation-item__content { padding: .4rem .85rem; border-radius: 999px; text-decoration: none; transition: color .2s, background-color .25s; }
@@ -219,7 +218,6 @@ body.home main h1:has(+ *)::after { content: "."; }
 .cc-card-grid .wp-block-post-title a { text-decoration: none; }
 .cc-card-grid .wp-block-post-excerpt { margin-bottom: 0; }
 .cc-card-grid .wp-block-post-excerpt__more-link, .cc-card-grid .wp-block-read-more { margin-top: auto; font-weight: 600; color: var(--wp--preset--color--link); text-decoration: none; }
-.cc-card-grid .wp-block-post-title a::before { content: none; }
 .cc-card-grid > li::after { content: "\2192"; position: absolute; right: 1.25rem; bottom: 1rem; font-family: var(--wp--preset--font-family--mono); color: var(--wp--preset--color--link); opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .25s ease; }
 .cc-card-grid > li:hover::after, .cc-card-grid > li:focus-within::after { opacity: 1; transform: none; }
 
