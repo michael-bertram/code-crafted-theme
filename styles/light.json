@@ -1,0 +1,91 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"title": "Light",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Base",
+					"color": "#F6F9FD"
+				},
+				{
+					"slug": "surface",
+					"name": "Surface",
+					"color": "#FFFFFF"
+				},
+				{
+					"slug": "deep",
+					"name": "Deep",
+					"color": "#EEF3FA"
+				},
+				{
+					"slug": "border",
+					"name": "Border",
+					"color": "#D9E3F0"
+				},
+				{
+					"slug": "border-strong",
+					"name": "Border strong",
+					"color": "#B9C9E0"
+				},
+				{
+					"slug": "contrast",
+					"name": "Text",
+					"color": "#001B3F"
+				},
+				{
+					"slug": "muted",
+					"name": "Muted",
+					"color": "#4A5F7F"
+				},
+				{
+					"slug": "body",
+					"name": "Body",
+					"color": "#1E3355"
+				},
+				{
+					"slug": "link",
+					"name": "Link",
+					"color": "#0058D6"
+				},
+				{
+					"slug": "primary",
+					"name": "Primary",
+					"color": "#006DFF"
+				},
+				{
+					"slug": "on-primary",
+					"name": "On primary",
+					"color": "#FFFFFF"
+				},
+				{
+					"slug": "amber",
+					"name": "Workshop amber",
+					"color": "#A86300"
+				}
+			]
+		}
+	},
+	"styles": {
+		"elements": {
+			"link": {
+				":hover": {
+					"color": {
+						"text": "#003F9E"
+					}
+				}
+			},
+			"button": {
+				":hover": {
+					"color": {
+						"background": "#0058D6",
+						"text": "#FFFFFF"
+					}
+				}
+			}
+		},
+		"css": ".cc-logo--on-dark{display:none}.cc-logo--on-light{display:block}"
+	}
+}

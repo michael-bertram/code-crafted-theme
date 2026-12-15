@@ -1,0 +1,6 @@
+brand/
+.git
+.github
+AGENTS.md
+.gitignore
+.distignore

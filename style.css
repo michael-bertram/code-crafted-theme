@@ -1,0 +1,93 @@
+/*
+Theme Name: Code Crafted
+Theme URI: https://github.com/michael-bertram/code-crafted
+Author: Michael Bertram
+Description: A dark, technical block theme for learning platforms: tutorials, workshops, learning paths and insights, plus a one-page home with anchor navigation. Designed to pair with the Learning Resources plugin, and ready for AI readers through semantic markup and structured data.
+Version: 0.1.0
+Requires at least: 6.7
+Tested up to: 6.9
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: code-crafted
+Tags: block-patterns, block-styles, custom-colors, dark-style, full-site-editing, one-column, blog, education, wide-blocks, accessibility-ready
+*/
+
+/* Layout helpers ------------------------------------------------------- */
+html { scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+:where(.wp-site-blocks) > * { margin-block-start: 0; }
+.wp-site-blocks > footer { margin-block-start: 0; }
+
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--wp--preset--color--base); border-bottom: 1px solid var(--wp--preset--color--border); }
+.admin-bar .site-header { top: var(--wp-admin--admin-bar--height, 32px); }
+.site-header .wp-block-site-logo img { height: 30px; width: auto; }
+
+/* Reading progress bar: pure CSS, progressive enhancement. */
+.reading-progress { height: 3px; background: var(--wp--preset--color--border); margin: 0; }
+.reading-progress::after { content: ""; display: block; height: 100%; width: 100%; background: var(--wp--preset--color--primary); transform-origin: left; transform: scaleX(0); }
+@supports (animation-timeline: scroll()) {
+	.reading-progress::after { animation: cc-progress linear both; animation-timeline: scroll(root); }
+	@keyframes cc-progress { to { transform: scaleX(1); } }
+}
+
+/* Block styles --------------------------------------------------------- */
+.is-style-card { background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--border-strong); border-radius: var(--wp--custom--radius--lg); padding: var(--wp--preset--spacing--40); }
+.is-style-callout { background: var(--wp--preset--color--deep); border: 1px solid var(--wp--preset--color--border-strong); border-left: 3px solid var(--wp--preset--color--primary); border-radius: var(--wp--custom--radius--md); padding: 1rem 1.25rem; }
+.is-style-section-band { background: var(--wp--preset--color--deep); border-block: 1px solid var(--wp--preset--color--border); }
+.is-style-eyebrow { font-family: var(--wp--preset--font-family--mono); font-size: var(--wp--preset--font-size--x-small); letter-spacing: .08em; text-transform: uppercase; color: var(--wp--preset--color--link); margin-block-end: .5rem; }
+.is-style-chip { display: inline-block; font-family: var(--wp--preset--font-family--mono); font-size: var(--wp--preset--font-size--x-small); border: 1px solid var(--wp--preset--color--border-strong); border-radius: var(--wp--custom--radius--pill); padding: .15rem .7rem; color: var(--wp--preset--color--link); }
+.is-style-chip-amber { display: inline-block; font-family: var(--wp--preset--font-family--mono); font-size: var(--wp--preset--font-size--x-small); border: 1px solid var(--wp--preset--color--border-strong); border-radius: var(--wp--custom--radius--pill); padding: .15rem .7rem; color: var(--wp--preset--color--amber); }
+.wp-block-post-terms.is-style-chips a { display: inline-block; border: 1px solid var(--wp--preset--color--border-strong); border-radius: var(--wp--custom--radius--pill); padding: .15rem .7rem; margin: 0 .35rem .35rem 0; }
+.wp-block-post-terms.is-style-chips .wp-block-post-terms__separator { display: none; }
+.wp-block-button.is-style-outline .wp-block-button__link { background: transparent; color: var(--wp--preset--color--contrast); border: 1px solid var(--wp--preset--color--border-strong); }
+.wp-block-button.is-style-outline .wp-block-button__link:hover { border-color: var(--wp--preset--color--link); color: var(--wp--preset--color--link); }
+.is-style-mono { font-family: var(--wp--preset--font-family--mono); }
+
+/* Cards in query loops ------------------------------------------------- */
+.cc-card-grid > li, .cc-card { background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--border-strong); border-radius: var(--wp--custom--radius--lg); padding: var(--wp--preset--spacing--40); height: 100%; box-sizing: border-box; transition: border-color .15s; }
+.cc-card-grid > li:hover, .cc-card:hover, .cc-card:focus-within { border-color: var(--wp--preset--color--primary); }
+.cc-card-grid .wp-block-post-title a { color: var(--wp--preset--color--contrast); }
+.cc-card-grid .wp-block-post-featured-image img { border-radius: var(--wp--custom--radius--md); }
+.cc-card p:empty, .cc-card-grid p:empty, .cc-meta:empty { display: none; }
+
+/* Tutorial reading layout --------------------------------------------- */
+.cc-sidebar { position: sticky; top: 6rem; align-self: flex-start; }
+.cc-step-list { counter-reset: cc-step; list-style: none; padding: 0; margin: 0; }
+.cc-meta-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.cc-meta-list li { padding-left: 1.4rem; position: relative; }
+.cc-meta-list li::before { content: "\2713"; position: absolute; left: 0; color: var(--wp--preset--color--link); font-family: var(--wp--preset--font-family--mono); }
+.cc-meta-list--ordered li::before { content: counter(cc-step); counter-increment: cc-step; }
+.cc-meta-list--ordered { counter-reset: cc-step; }
+.cc-meta-block__title { font-family: var(--wp--preset--font-family--mono); font-size: var(--wp--preset--font-size--x-small); letter-spacing: .06em; text-transform: uppercase; color: var(--wp--preset--color--link); margin: 0 0 .6rem; }
+
+/* AI-ready UI conventions ---------------------------------------------- */
+.cc-ai-label { font-family: var(--wp--preset--font-family--mono); font-size: var(--wp--preset--font-size--x-small); color: var(--wp--preset--color--amber); }
+
+/* Focus ------------------------------------------------------------------ */
+:where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--wp--preset--color--link); outline-offset: 2px; }
+.wp-block-search__input { background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--border-strong); color: var(--wp--preset--color--contrast); border-radius: 8px; padding: .55rem .8rem; }
+.wp-block-search .wp-block-search__button { border-radius: 8px; }
+details.wp-block-details { border: 1px solid var(--wp--preset--color--border-strong); border-radius: var(--wp--custom--radius--md); padding: .9rem 1.1rem; background: var(--wp--preset--color--surface); }
+details.wp-block-details > summary { font-weight: 600; cursor: pointer; }
+
+@media (max-width: 781px) { .cc-sidebar { position: static; } }
+
+/* Reading progress only on tutorial-style singles. */
+.reading-progress { display: none; }
+body.single-tutorial .reading-progress, body.single-learning_resource .reading-progress { display: block; }
+
+/* Numbered lesson lists in learning paths. */
+.cc-lessons { counter-reset: cc-lesson; }
+.cc-lessons > li { position: relative; padding-left: 4rem; }
+.cc-lessons > li::before { counter-increment: cc-lesson; content: counter(cc-lesson, decimal-leading-zero); position: absolute; left: 1.25rem; top: 1.4rem; font-family: var(--wp--preset--font-family--mono); color: var(--wp--preset--color--link); }
+.cc-meta-list__aside { color: var(--wp--preset--color--muted); font-size: var(--wp--preset--font-size--small); }
+
+/* Handwritten note (Saved By Zero, CC0): for small human asides, used sparingly. */
+.is-style-note { font-family: var(--wp--preset--font-family--accent); font-size: var(--wp--preset--font-size--large); line-height: 1.2; color: var(--wp--preset--color--link); }
+
+/* Logo. Dark theme shows the all-blue wordmark; the light variation swaps to the dark-text version. */
+.cc-logo { margin: 0; }
+.cc-logo img { display: block; width: 11rem; height: auto; }
+.cc-logo--on-light { display: none; }
+.is-style-section-band .cc-logo img { width: 9rem; }
