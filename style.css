@@ -187,7 +187,8 @@ footer .wp-block-columns { gap: var(--wp--preset--spacing--50); }
    ========================================================================== */
 
 /* Dot texture behind the header and the first section of the home page. */
-.site-header, body.home main > :first-child, .cc-hero-pattern { position: relative; isolation: isolate; }
+.site-header { isolation: isolate; }
+body.home main > :first-child, .cc-hero-pattern { position: relative; isolation: isolate; }
 .site-header::before, body.home main > :first-child::before, .cc-hero-pattern::before {
 	content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
 	background-image: radial-gradient(rgba(91, 163, 255, .30) 1px, transparent 1.6px);
