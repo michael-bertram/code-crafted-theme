@@ -1,6 +1,6 @@
 # Code Crafted (block theme)
 
-A dark, technical block theme for learning platforms: tutorials, workshops, learning paths and insights, plus a one-page home navigated by anchor links. Built from the Code Crafted mockups. A light style variation is included (Site Editor → Styles → Browse styles).
+A technical block theme for learning platforms: tutorials, workshops, learning paths and insights, plus a one-page home navigated by anchor links. Light pages with dark, code-patterned heroes, a dark header and footer, and a violet accent for workshops. Built from the Code Crafted mockups.
 
 **Requires** WordPress 6.7+, PHP 7.4+. Pair it with the **Learning Resources** plugin (0.3.0+, `feature/theme-foundation` branch until merged) for content types and fields. Without the plugin the theme works as a normal blog theme: menu items and buttons that point at tutorials or workshops are hidden, the front page's workshops section is hidden, and admins who can manage plugins see one dismissible notice suggesting it.
 
@@ -44,7 +44,7 @@ Space Grotesk, Inter and JetBrains Mono are named in `theme.json` with system fa
 
 1. Activate the theme and the Learning Resources plugin.
 2. Settings → Reading: set your Insights page as the posts page (the nav assumes `/insights/`), and use the front page template for the home page (a static page or latest posts both work).
-3. Set the site logo (Site Editor → header). Use the white-text logo on dark and the dark-text logo on the light variation.
+3. Set the site logo (Site Editor → header). The header and footer are dark, so use the white-text logo.
 4. Replace the bracketed placeholders in the testimonials, team, pricing and FAQ patterns; add your newsletter form block.
 5. Check the navigation links in the header and footer match your permalinks.
 

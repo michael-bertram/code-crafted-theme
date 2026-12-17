@@ -2,15 +2,15 @@
 Theme Name: Code Crafted
 Theme URI: https://github.com/michael-bertram/code-crafted
 Author: Michael Bertram
-Description: A dark, technical block theme for learning platforms: tutorials, workshops, learning paths and insights, plus a one-page home with anchor navigation. Designed to pair with the Learning Resources plugin, and ready for AI readers through semantic markup and structured data.
-Version: 0.1.2
+Description: A technical block theme for learning platforms, with light pages and dark, code-patterned heroes: tutorials, workshops, learning paths and insights, plus a one-page home with anchor navigation. Designed to pair with the Learning Resources plugin, and ready for AI readers through semantic markup and structured data.
+Version: 0.1.11
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: code-crafted
-Tags: block-patterns, block-styles, custom-colors, dark-style, full-site-editing, one-column, blog, education, wide-blocks, accessibility-ready
+Tags: block-patterns, block-styles, custom-colors, full-site-editing, one-column, blog, education, wide-blocks, accessibility-ready
 */
 
 /* Layout helpers ------------------------------------------------------- */
@@ -186,22 +186,8 @@ footer .wp-block-columns { gap: var(--wp--preset--spacing--50); }
    dot texture, brand full stop, pill navigation, richer cards, featured card
    ========================================================================== */
 
-/* Dot texture behind the header and the first section of the home page. */
-.site-header { isolation: isolate; }
-body.home main > :first-child, .cc-hero-pattern { position: relative; isolation: isolate; }
-.site-header::before, body.home main > :first-child::before, .cc-hero-pattern::before {
-	content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-	background-image: radial-gradient(rgba(91, 163, 255, .30) 1px, transparent 1.6px);
-	background-size: 26px 26px;
-}
-.site-header::before { background-position: 0 100%; opacity: .55; }
-body.home main > :first-child::before, .cc-hero-pattern::before {
-	-webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .6) 45%, transparent 95%);
-	mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .6) 45%, transparent 95%);
-}
-
 /* Brand full stop: a blue period after the page's main heading (or any .has-stop). */
-body.home main h1::after, .has-stop::after { content: "."; color: var(--wp--preset--color--primary); }
+.has-stop::after { content: "."; color: var(--wp--preset--color--primary); }
 
 /* Navigation: soft pill on hover/current, with a blue dot that slides in. */
 .site-header .wp-block-navigation-item__content { padding: .4rem .85rem; border-radius: 999px; text-decoration: none; transition: color .2s, background-color .25s; }
@@ -223,7 +209,7 @@ body.home main h1::after, .has-stop::after { content: "."; color: var(--wp--pres
 .cc-card-grid > li:hover::after, .cc-card-grid > li:focus-within::after { opacity: 1; transform: none; }
 
 /* Category and level labels in cards: quiet uppercase text, no pill. */
-.cc-card-grid .wp-block-post-terms.is-style-chips a { border: 0; padding: 0; margin: 0 .6rem 0 0; border-radius: 0; font-family: var(--wp--preset--font-family--mono); font-size: .72rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; text-decoration: none; color: var(--wp--preset--color--link); }
+.cc-card-grid .wp-block-post-terms.is-style-chips a:not([href*="/learning-level/"]) { border: 0; padding: 0; margin: 0 .6rem 0 0; border-radius: 0; font-family: var(--wp--preset--font-family--mono); font-size: .72rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; text-decoration: none; color: var(--wp--preset--color--link); }
 
 /* Featured card: image beside text. Add the class cc-card--hero to a group. */
 .cc-card--hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 0; padding: 0; overflow: hidden; background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--border-strong); border-radius: var(--wp--custom--radius--lg); transition: border-color .2s, box-shadow .25s; }
@@ -236,4 +222,563 @@ body.home main h1::after, .has-stop::after { content: "."; color: var(--wp--pres
 @media (prefers-reduced-motion: reduce) {
 	.cc-card-grid > li:hover, .cc-card:hover { transform: none; }
 	.site-header .wp-block-navigation-item__content::after, .cc-card-grid > li::after { transition: none; }
+}
+
+/* ==========================================================================
+   Iteration 4: smaller type, level colours, angled grid, blended header,
+   tutorial and workshop page templates
+   ========================================================================== */
+
+/* Type: a little calmer than before. */
+.has-huge-font-size { font-size: clamp(2.25rem, 4.5vw, 3rem) !important; letter-spacing: -.02em; }
+main h1 { letter-spacing: -.02em; }
+.cc-card-grid .wp-block-post-title { font-size: 1.125rem; line-height: 1.3; }
+.cc-card-grid .wp-block-post-excerpt { font-size: .875rem; }
+
+/* Level tags carry their own colour. */
+.wp-block-post-terms a[href*="/learning-level/"] { --lv: #8fa8c8; display: inline-block; color: var(--lv) !important; background: color-mix(in srgb, var(--lv) 14%, transparent); border: 1px solid color-mix(in srgb, var(--lv) 45%, transparent); border-radius: 999px; padding: .12rem .7rem; margin: 0 .4rem 0 0; font-family: var(--wp--preset--font-family--mono); font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+.wp-block-post-terms a[href*="/learning-level/beginner"] { --lv: #3ddc97; }
+.wp-block-post-terms a[href*="/learning-level/intermediate"] { --lv: #f5b14c; }
+.wp-block-post-terms a[href*="/learning-level/advanced"] { --lv: #ff6b8b; }
+.wp-block-post-terms a[href*="/learning-level/"]:hover { background: color-mix(in srgb, var(--lv) 24%, transparent); }
+
+/* Background: one angled grid, fixed, fading toward the lower left. */
+body { background-image: radial-gradient(60rem 32rem at 85% -8%, rgba(0, 109, 255, .20), transparent 60%), radial-gradient(44rem 28rem at 0% 12%, rgba(91, 163, 255, .08), transparent 62%); background-size: auto, auto; }
+body::after { content: ""; position: fixed; inset: -60vmax; z-index: -2; pointer-events: none; transform: rotate(-14deg);
+	background-image: linear-gradient(rgba(91, 163, 255, .075) 1px, transparent 1px), linear-gradient(90deg, rgba(91, 163, 255, .075) 1px, transparent 1px);
+	background-size: 56px 56px;
+	-webkit-mask-image: radial-gradient(ellipse 55% 45% at 62% 40%, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 100%);
+	mask-image: radial-gradient(ellipse 55% 45% at 62% 40%, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 100%); }
+.is-style-section-band { background: rgba(9, 26, 54, .55); }
+
+/* Header: blends into the page at the top, becomes a sticky glass bar once scrolled. No rule underneath. */
+.site-header { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; box-shadow: none; transition: background .3s, box-shadow .3s, backdrop-filter .3s; }
+.site-header.is-scrolled { background: rgba(7, 20, 43, .78); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border-bottom: 0; box-shadow: 0 10px 34px -16px rgba(0, 0, 0, .6), 0 1px 0 rgba(91, 163, 255, .06); }
+.reading-progress { background: transparent; }
+
+/* Lesson pages: crumb bar, hero, meta tiles. */
+.cc-lesson-hero { background: linear-gradient(180deg, rgba(9, 26, 54, .85), rgba(7, 20, 43, .4)); padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50); }
+.cc-lesson-hero h1 { margin-block: .9rem .6rem; }
+.cc-crumbs { gap: .75rem; font-size: var(--wp--preset--font-size--small); }
+.cc-crumbs a { color: var(--wp--preset--color--contrast); font-weight: 600; text-decoration: none; }
+.cc-crumbs a:hover { color: var(--wp--preset--color--link); }
+.cc-crumbs .wp-block-post-title { margin: 0; color: var(--wp--preset--color--muted); font-weight: 400; font-size: var(--wp--preset--font-size--small); }
+.cc-crumbs .cc-sep { color: var(--wp--preset--color--border-strong); margin: 0; }
+.cc-badge { display: inline-block; margin: 0; padding: .2rem .7rem; border-radius: 6px; font-family: var(--wp--preset--font-family--mono); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--wp--preset--color--link); background: rgba(0, 109, 255, .14); border: 1px solid rgba(91, 163, 255, .4); }
+.cc-badge--workshop { color: var(--wp--preset--color--amber); background: rgba(245, 177, 76, .12); border-color: rgba(245, 177, 76, .45); }
+.cc-tiles { margin-top: var(--wp--preset--spacing--40); padding-top: var(--wp--preset--spacing--40); border-top: 1px solid var(--wp--preset--color--border); }
+.cc-tile { display: flex; flex-direction: column; gap: .15rem; position: relative; padding: .9rem 1.1rem .9rem 3.4rem; background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--border-strong); border-radius: var(--wp--custom--radius--md); }
+.cc-tile > * { margin: 0; }
+.cc-tile::before { content: ""; position: absolute; left: 1.1rem; top: 50%; width: 1.35rem; height: 1.35rem; transform: translateY(-50%); background: var(--wp--preset--color--link); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.cc-tile__label { font-family: var(--wp--preset--font-family--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--wp--preset--color--muted); }
+.cc-tile .wp-block-post-terms a[href*="/learning-level/"] { padding: 0; border: 0; background: none; font-size: .95rem; font-family: inherit; text-transform: none; letter-spacing: 0; }
+.cc-tile .cc-meta, .cc-tile .wp-block-post-terms, .cc-tile .wp-block-post-date { font-weight: 600; font-size: .95rem; color: var(--wp--preset--color--contrast); }
+.cc-tile--level { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 17a9 9 0 0 1 18 0'/%3E%3Cpath d='M12 17l4-5'/%3E%3C/svg%3E"); }
+.cc-tile--time { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='14' r='8'/%3E%3Cpath d='M12 10v4l2 2M9 2h6'/%3E%3C/svg%3E"); }
+.cc-tile--topic { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 12l-8 8-9-9V3h8z'/%3E%3Ccircle cx='7.5' cy='7.5' r='1'/%3E%3C/svg%3E"); }
+.cc-tile--date { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E"); }
+.cc-tile--when { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E"); }
+.cc-tile--format { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='4' width='18' height='12' rx='2'/%3E%3Cpath d='M8 20h8M12 16v4'/%3E%3C/svg%3E"); }
+.cc-lesson-body { padding-block: var(--wp--preset--spacing--50) var(--wp--preset--spacing--60); }
+.cc-lesson-body > * + * { margin-block-start: var(--wp--preset--spacing--40); }
+
+/* Workshop pages: amber accent, hero card, materials vault. */
+.cc-workshop-bar .cc-exit { color: var(--wp--preset--color--muted); text-decoration: none; }
+.cc-workshop-bar .cc-exit:hover { color: var(--wp--preset--color--contrast); }
+.cc-workshop-bar .cc-label { color: var(--wp--preset--color--amber); font-weight: 700; margin: 0; }
+.cc-workshop-bar .cc-sep { color: var(--wp--preset--color--border-strong); margin: 0; }
+.cc-workshop-bar .wp-block-post-title { margin: 0; font-size: var(--wp--preset--font-size--small); font-weight: 400; }
+.cc-btn-amber .wp-block-button__link { background: var(--wp--preset--color--amber); color: #1a1204; }
+.cc-btn-amber .wp-block-button__link:hover { box-shadow: 0 10px 24px -10px rgba(245, 177, 76, .6); }
+.cc-hero-card { padding: var(--wp--preset--spacing--50); background: linear-gradient(135deg, rgba(7, 20, 43, .92) 0%, rgba(245, 177, 76, .10) 100%); border: 1px solid rgba(245, 177, 76, .35); border-radius: 24px; }
+.cc-hero-card > * { margin-block: 0; }
+.cc-hero-card > * + * { margin-block-start: 1rem; }
+.cc-vault { background: rgba(245, 177, 76, .05); border: 1px solid rgba(245, 177, 76, .3); border-radius: var(--wp--custom--radius--lg); padding: var(--wp--preset--spacing--40); }
+.cc-vault .cc-meta-block__title { color: var(--wp--preset--color--amber); }
+.cc-vault ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.cc-vault li { padding: .7rem .9rem; background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--border-strong); border-radius: var(--wp--custom--radius--md); }
+.cc-vault li::before { content: none; }
+.cc-vault li:has(a) { transition: border-color .2s; }
+.cc-vault li:has(a):hover { border-color: var(--wp--preset--color--amber); }
+.cc-vault a { color: var(--wp--preset--color--amber); font-weight: 600; }
+
+@media (max-width: 781px) {
+	.cc-lesson-hero { padding-block: var(--wp--preset--spacing--50) var(--wp--preset--spacing--40); }
+	.cc-hero-card { padding: var(--wp--preset--spacing--40); border-radius: 18px; }
+	.cc-tile { padding-right: .8rem; }
+}
+
+/* ==========================================================================
+   Iteration 5: centred header, anchor nav, long-page ask box, lesson bars,
+   code background, bolder heroes and section markers, footer, editorial insights
+   ========================================================================== */
+
+/* Plain jumps by default; the Page Jump plugin adds its soft jump. Anchors land below the sticky header. */
+html { scroll-padding-top: 5.5rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: auto; } }
+
+/* Background: no more tiled drift (it showed a seam at the edges). One code-grid layer, angled, plus a slow glow. */
+body { animation: none !important; background-image: none; background-color: var(--wp--preset--color--base); }
+body::after { inset: -70vmax; transform: rotate(-12deg); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='168'%3E%3Cpath d='M0 .5H168M0 56.5H168M0 112.5H168M.5 0V168M56.5 0V168M112.5 0V168' fill='none' stroke='%235BA3FF' stroke-opacity='.085'/%3E%3Cg fill='%235BA3FF' fill-opacity='.2' font-family='ui-monospace,Menlo,Consolas,monospace' font-size='11'%3E%3Ctext x='7' y='33'%3E%7B%3C/text%3E%3Ctext x='120' y='33'%3E=%26gt%3B%3C/text%3E%3Ctext x='64' y='90'%3E%26lt%3B/%26gt%3B%3C/text%3E%3Ctext x='9' y='146'%3E01%3C/text%3E%3Ctext x='124' y='146'%3E%3B%3C/text%3E%3Ctext x='66' y='146'%3E( )%3C/text%3E%3C/g%3E%3Cg fill='%23006DFF' fill-opacity='.35'%3E%3Crect x='112' y='56' width='3' height='3'/%3E%3Crect x='0' y='112' width='3' height='3'/%3E%3C/g%3E%3C/svg%3E"); background-size: 168px 168px;
+	-webkit-mask-image: radial-gradient(ellipse 60% 50% at 60% 35%, #000 0%, rgba(0, 0, 0, .5) 50%, transparent 100%);
+	mask-image: radial-gradient(ellipse 60% 50% at 60% 35%, #000 0%, rgba(0, 0, 0, .5) 50%, transparent 100%); }
+body::before { background: radial-gradient(56rem 30rem at 85% -6%, rgba(0, 109, 255, .22), transparent 62%), radial-gradient(40rem 26rem at 0% 14%, rgba(91, 163, 255, .08), transparent 64%); opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+	@keyframes cc-glow { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(-3%, 2%, 0); } }
+	body::before { inset: -10%; animation: cc-glow 30s ease-in-out infinite; }
+}
+
+/* Header: logo | centred nav | tools. Transparent at the top, glass once scrolled, no rule. */
+.site-header { padding: 0; }
+.cc-header-row { display: grid !important; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.25rem; padding-block: .9rem; }
+.cc-header-row > :first-child { justify-self: start; }
+.cc-header-row > .cc-main-nav { justify-self: center; }
+.cc-header-row > .cc-header-tools { justify-self: end; }
+.cc-header-tools { gap: .6rem; min-width: 0; }
+.site-header.is-scrolled .cc-header-row { padding-block: .6rem; }
+.cc-header-row { transition: padding .25s ease; }
+.site-header .wp-block-navigation-item__content.is-active-section { background: rgba(91, 163, 255, .10); color: var(--wp--preset--color--contrast); }
+.site-header .wp-block-navigation-item__content.is-active-section::after { opacity: 1; transform: none; }
+
+/* Site search: a quiet icon that expands. */
+.cc-header-tools .wp-block-search { margin: 0; }
+.cc-header-tools .wp-block-search__button { position: static !important; transform: none !important; width: 2.4rem !important; height: 2.4rem !important; border: 1px solid var(--wp--preset--color--border-strong) !important; border-radius: 999px !important; }
+.cc-header-tools .wp-block-search__inside-wrapper { display: flex; align-items: center; gap: .4rem; }
+.cc-header-tools .wp-block-search__inside-wrapper::after { content: none !important; }
+.cc-header-tools .wp-block-search__input { width: 14rem; padding-right: 1rem; }
+
+/* Ask box (Page Jump plugin): only on long pages; it replaces the search icon there. */
+.cc-header-tools .pja-ask { display: none; position: relative; }
+body.cc-long .cc-header-tools .pja-ask { display: block; }
+body.cc-long .site-header:not(.cc-lesson-bar) .cc-header-tools .wp-block-search { display: none; }
+.cc-lesson-bar .cc-header-tools .pja-ask { width: 18rem; }
+.site-header .pja-form { gap: 0; position: relative; }
+.site-header .pja-input { width: 16rem; flex: 1 1 auto; border-radius: 999px; border: 1px solid var(--wp--preset--color--border-strong); background: rgba(12, 29, 58, .7); color: var(--wp--preset--color--contrast); padding: .55rem 4.6rem .55rem 1rem; font-size: var(--wp--preset--font-size--small); transition: border-color .2s, box-shadow .2s; }
+.site-header .pja-input:focus { outline: none; border-color: var(--wp--preset--color--primary); box-shadow: 0 0 0 4px rgba(0, 109, 255, .22); }
+.site-header .pja-button { position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); padding: .3rem .8rem; border-radius: 999px; font-size: .8rem; }
+.site-header .pja-ask[data-hint]::after { content: attr(data-hint); position: absolute; right: 3.6rem; top: 50%; transform: translateY(-50%); font-family: var(--wp--preset--font-family--mono); font-size: .6875rem; color: var(--wp--preset--color--muted); border: 1px solid var(--wp--preset--color--border-strong); border-radius: 6px; padding: .05rem .35rem; pointer-events: none; }
+.site-header .pja-ask:focus-within::after { opacity: 0; }
+
+/* Reading progress along the bottom of every header. */
+.site-header .reading-progress { display: block !important; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; margin: 0; background: transparent; }
+.site-header { position: sticky; }
+.site-header .reading-progress::after { background: linear-gradient(90deg, var(--wp--preset--color--primary), var(--wp--preset--color--link)); transform: scaleX(var(--cc-progress, 0)); animation: none !important; box-shadow: 0 0 12px rgba(0, 109, 255, .6); }
+
+/* Lesson bars (tutorials and workshops). */
+.cc-header-row--lesson { grid-template-columns: minmax(0, 1fr) auto; padding-block: 1.05rem; }
+.cc-crumbs { gap: .7rem; min-width: 0; font-size: var(--wp--preset--font-size--small); }
+.cc-crumbs > * { margin: 0 !important; white-space: nowrap; }
+.cc-crumbs .wp-block-post-title { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.cc-back { display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .85rem; border-radius: 999px; border: 1px solid var(--wp--preset--color--border-strong); color: var(--wp--preset--color--contrast) !important; text-decoration: none; font-weight: 600; transition: border-color .2s, background .2s; }
+.cc-back:hover { border-color: var(--wp--preset--color--link); background: rgba(91, 163, 255, .08); }
+.cc-workshop-bar .cc-back:hover { border-color: var(--wp--preset--color--amber); background: rgba(245, 177, 76, .08); }
+.cc-lesson-bar .cc-btn-amber .wp-block-button__link { padding: .5rem 1rem; font-size: var(--wp--preset--font-size--small); }
+
+/* Heroes: more presence, like the Blockwist build. */
+.cc-hero { position: relative; min-height: min(86vh, 52rem); display: flex; align-items: center; padding-block: var(--wp--preset--spacing--70) !important; }
+.cc-hero .wp-block-columns { align-items: center !important; gap: var(--wp--preset--spacing--60); width: 100%; }
+.cc-hero h1 { margin-block: .9rem 1.1rem; max-width: 14ch; }
+.cc-hero .cc-lede { max-width: 38rem; }
+.cc-hero .wp-block-buttons { margin-top: 2rem; }
+.cc-hero-meta { margin-top: 2.25rem !important; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-family: var(--wp--preset--font-family--mono); font-size: .75rem; color: var(--wp--preset--color--muted); letter-spacing: .04em; }
+.cc-hero-meta span::before { content: "\2713"; color: var(--wp--preset--color--link); margin-right: .45rem; }
+.cc-editor { position: relative; border-radius: 16px; border: 1px solid var(--wp--preset--color--border-strong); background: linear-gradient(180deg, rgba(12, 29, 58, .92), rgba(9, 26, 54, .92)); box-shadow: 0 40px 80px -40px rgba(0, 109, 255, .55), 0 0 0 1px rgba(91, 163, 255, .06) inset; overflow: hidden; font-family: var(--wp--preset--font-family--mono); font-size: .8125rem; line-height: 1.9; transform: perspective(1200px) rotateY(-6deg) rotateX(2deg); }
+.cc-editor__bar { display: flex; align-items: center; gap: .45rem; padding: .7rem 1rem; border-bottom: 1px solid var(--wp--preset--color--border); color: var(--wp--preset--color--muted); font-size: .75rem; }
+.cc-editor__bar i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--wp--preset--color--border-strong); }
+.cc-editor__bar b { margin-left: .6rem; font-weight: 400; }
+.cc-editor ol { margin: 0; padding: 1rem 1.25rem 1.25rem 0; list-style: none; counter-reset: ln; }
+.cc-editor li { counter-increment: ln; display: flex; white-space: pre; color: var(--wp--preset--color--body); }
+.cc-editor li::before { content: counter(ln); width: 2.6rem; flex: 0 0 2.6rem; text-align: right; padding-right: 1rem; color: var(--wp--preset--color--border-strong); }
+.cc-editor .k { color: #5ba3ff; } .cc-editor .s { color: #8fe3b0; } .cc-editor .m { color: var(--wp--preset--color--muted); } .cc-editor .a { color: #f5b14c; }
+.cc-editor li.is-current { background: rgba(0, 109, 255, .12); box-shadow: inset 2px 0 0 var(--wp--preset--color--primary); }
+@media (prefers-reduced-motion: no-preference) {
+	.cc-editor .caret { display: inline-block; width: .55em; height: 1.1em; vertical-align: -.2em; background: var(--wp--preset--color--link); animation: cc-blink 1.1s steps(1) infinite; }
+	@keyframes cc-blink { 50% { opacity: 0; } }
+}
+
+/* Page heroes on archives (any first group holding the h1). */
+.cc-page-hero, main > .wp-block-group.alignwide > .wp-block-group:first-child:has(> h1) { padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50); }
+main > .wp-block-group.alignwide > .wp-block-group:first-child:has(> h1) { margin-bottom: var(--wp--preset--spacing--40); border-bottom: 1px solid var(--wp--preset--color--border); }
+.cc-page-hero h1 { margin-block: .6rem .8rem; }
+
+/* Section markers: "01 / Tutorials" with a rule running out to the edge. */
+.cc-section { position: relative; padding-block: var(--wp--preset--spacing--70) !important; }
+.cc-section + .cc-section::before { content: ""; position: absolute; top: 0; left: 50%; width: min(1200px, calc(100% - 2 * var(--wp--style--root--padding-left, 1.5rem))); transform: translateX(-50%); height: 1px; background: linear-gradient(90deg, transparent, var(--wp--preset--color--border-strong) 20%, var(--wp--preset--color--border-strong) 80%, transparent); }
+.cc-marker { display: flex; align-items: center; gap: .75rem; margin: 0 0 1.25rem; font-family: var(--wp--preset--font-family--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--wp--preset--color--link); }
+.cc-marker span { color: var(--wp--preset--color--contrast); padding: .15rem .45rem; border: 1px solid var(--wp--preset--color--border-strong); border-radius: 6px; letter-spacing: .04em; }
+.cc-marker::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--wp--preset--color--border-strong), transparent); }
+.cc-section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: var(--wp--preset--spacing--40); }
+.cc-section-head > * { margin: 0; }
+.cc-section-head h2 { margin-bottom: .4rem; }
+.cc-more a { font-weight: 600; text-decoration: none; color: var(--wp--preset--color--link); }
+.cc-more a::after { content: " \2192"; display: inline-block; transition: transform .2s; }
+.cc-more a:hover::after { transform: translateX(4px); }
+.cc-section--workshops .cc-marker { color: var(--wp--preset--color--amber); }
+.cc-section--insights .cc-marker { color: var(--wp--preset--color--muted); }
+
+/* Insights: editorial rows, not cards. */
+.cc-post-list { list-style: none; margin: 0; padding: 0; }
+.cc-post-list > li { border-top: 1px solid var(--wp--preset--color--border); }
+.cc-post-list > li:last-child { border-bottom: 1px solid var(--wp--preset--color--border); }
+.cc-article-row { display: grid; grid-template-columns: 1fr; gap: 1.5rem; padding-block: 1.75rem; }
+.cc-article-row:has(.wp-block-post-featured-image) { grid-template-columns: 220px 1fr; }
+.cc-article-row .wp-block-post-featured-image { margin: 0; }
+.cc-article-row .wp-block-post-featured-image img { border-radius: 12px; }
+.cc-article-row__body > * { margin-block: 0; }
+.cc-article-row__body > * + * { margin-block-start: .6rem; }
+.cc-article-row .wp-block-post-title { font-size: var(--wp--preset--font-size--x-large); line-height: 1.25; }
+.cc-article-row .wp-block-post-title a { color: var(--wp--preset--color--contrast); text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .3s ease; }
+.cc-article-row:hover .wp-block-post-title a { background-size: 100% 1px; }
+.cc-article-meta { gap: .4rem 1rem; font-size: var(--wp--preset--font-size--x-small); color: var(--wp--preset--color--muted); }
+.cc-article-meta > * { margin: 0; }
+.cc-kicker a, .cc-kicker { font-family: var(--wp--preset--font-family--mono); font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--wp--preset--color--contrast); text-decoration: none; }
+.cc-kicker a:hover { color: var(--wp--preset--color--link); }
+
+/* Single insight. */
+.cc-article { padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--70); }
+.cc-article-head > * { margin-block: 0; }
+.cc-article-head > * + * { margin-block-start: 1rem; }
+.cc-article-head h1 { line-height: 1.12; }
+.cc-standfirst { font-size: 1.25rem; line-height: 1.5; color: var(--wp--preset--color--muted); }
+.cc-byline { gap: .75rem; padding-block: 1.25rem; border-block: 1px solid var(--wp--preset--color--border); font-size: var(--wp--preset--font-size--small); }
+.cc-byline > * { margin: 0; }
+.cc-byline img, .cc-author-box img { border-radius: 50%; }
+.cc-article > .wp-block-post-featured-image { margin-block: var(--wp--preset--spacing--50); }
+.cc-article > .wp-block-post-featured-image img { border-radius: 18px; }
+.cc-prose { font-size: 1.125rem; line-height: 1.8; color: var(--wp--preset--color--body); margin-top: var(--wp--preset--spacing--50); }
+.cc-prose > * + * { margin-block-start: 1.4em; }
+.cc-prose h2 { font-size: var(--wp--preset--font-size--x-large); margin-block-start: 2.2em; color: var(--wp--preset--color--contrast); }
+.cc-prose h3 { margin-block-start: 1.8em; color: var(--wp--preset--color--contrast); }
+.cc-prose blockquote { margin-inline: 0; padding-left: 1.4rem; border-left: 3px solid var(--wp--preset--color--primary); font-family: var(--wp--preset--font-family--heading); font-size: 1.5rem; line-height: 1.35; color: var(--wp--preset--color--contrast); }
+.cc-prose a { text-underline-offset: .2em; }
+.cc-author-box { gap: 1rem; margin-top: var(--wp--preset--spacing--60); padding: 1.5rem; border: 1px solid var(--wp--preset--color--border-strong); border-radius: 16px; background: rgba(12, 29, 58, .6); }
+.cc-author-box .wp-block-post-author-name { font-family: var(--wp--preset--font-family--heading); font-size: 1.125rem; }
+.cc-post-nav { margin-top: var(--wp--preset--spacing--50); gap: 1rem; }
+.cc-post-nav > div { padding: 1.1rem 1.25rem; border: 1px solid var(--wp--preset--color--border); border-radius: 14px; }
+.cc-post-nav > div:empty { display: none; }
+.cc-post-nav .post-navigation-link-next { text-align: right; }
+.cc-post-nav a { color: var(--wp--preset--color--contrast); text-decoration: none; font-weight: 600; }
+
+/* Footer: a distinct closing band. */
+footer.wp-block-template-part { margin-top: 0; }
+.cc-footer { position: relative; isolation: isolate; margin-top: var(--wp--preset--spacing--60); background: #040b1a; border-top: 1px solid var(--wp--preset--color--border); overflow: hidden; }
+.cc-footer::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--wp--preset--color--primary), var(--wp--preset--color--link), transparent); }
+.cc-footer::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50rem 18rem at 50% 0%, rgba(0, 109, 255, .14), transparent 70%); pointer-events: none; }
+.cc-footer-cta { gap: 1.5rem 2rem; padding-block: var(--wp--preset--spacing--60); border-bottom: 1px solid var(--wp--preset--color--border); }
+.cc-footer-cta h2 { margin: 0 0 .35rem; }
+.cc-footer-cta p { margin: 0; }
+.cc-footer-cta .wp-block-buttons { margin: 0; }
+.cc-footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: 2.5rem; padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50); }
+.cc-footer-grid > * { margin: 0 !important; }
+.cc-footer-brand .cc-logo img { width: 10rem; }
+.cc-footer-brand p { max-width: 22rem; margin-top: 1rem; }
+.cc-footer-title { margin: 0 0 .9rem; font-family: var(--wp--preset--font-family--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--wp--preset--color--contrast); }
+.cc-footer .wp-block-navigation { font-size: var(--wp--preset--font-size--small); gap: .55rem; }
+.cc-footer .wp-block-navigation-item__content { padding: 0; color: var(--wp--preset--color--muted); }
+.cc-footer .wp-block-navigation-item__content:hover { color: var(--wp--preset--color--contrast); padding-left: 0; }
+.cc-footer-bottom { gap: .5rem 1.5rem; padding-block: 1.25rem 1.75rem; border-top: 1px solid var(--wp--preset--color--border); font-size: var(--wp--preset--font-size--x-small); color: var(--wp--preset--color--muted); }
+.cc-footer-bottom p { margin: 0; }
+
+/* Mobile. */
+@media (max-width: 781px) {
+	.cc-header-row { grid-template-columns: 1fr auto auto; gap: .75rem; padding-block: .7rem; }
+	.cc-header-row > .cc-main-nav { justify-self: end; order: 3; }
+	.cc-header-row > .cc-header-tools { order: 2; }
+	body.cc-long .site-header:not(.cc-lesson-bar) .cc-header-tools { order: 4; grid-column: 1 / -1; justify-self: stretch; }
+	body.cc-long .site-header .pja-ask, body.cc-long .site-header .pja-input { width: 100%; }
+	.cc-header-row--lesson { grid-template-columns: minmax(0, 1fr); padding-block: .8rem; }
+	.cc-header-row--lesson .cc-header-tools { justify-self: stretch; }
+	.cc-lesson-bar .cc-header-tools .pja-ask { width: 100%; flex: 1; }
+	.cc-crumbs .wp-block-post-title, .cc-crumbs .cc-sep, .cc-workshop-bar .cc-label { display: none; }
+	.cc-header-tools .wp-block-search { flex: 0 0 auto !important; width: auto !important; order: 0 !important; }
+	.cc-header-tools .wp-block-search__input { width: 10rem; }
+	.cc-hero { min-height: 0; padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50) !important; }
+	.cc-hero h1 { max-width: none; }
+	.cc-editor { transform: none; font-size: .75rem; }
+	.cc-section { padding-block: var(--wp--preset--spacing--60) !important; }
+	.cc-article-row:has(.wp-block-post-featured-image) { grid-template-columns: 1fr; }
+	.cc-standfirst { font-size: 1.1rem; }
+	.cc-prose { font-size: 1.0625rem; }
+	.cc-footer-cta .wp-block-buttons, .cc-footer-cta .wp-block-button { width: 100%; }
+	.cc-footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
+	.cc-footer-brand, .cc-footer-agents { grid-column: 1 / -1; }
+	.cc-footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+
+/* ==========================================================================
+   Iteration 6: sticky header, full-width header rows, background that fades
+   down the page, distinct lesson heroes and bars, fact cards, plain level
+   labels, insight hero band, clickable insight rows
+   ========================================================================== */
+
+/* Sticky: the template-part wrapper sticks (the inner group could not; its parent was only as tall as itself). */
+.wp-site-blocks > header.wp-block-template-part { position: sticky; top: var(--wp-admin--admin-bar--position-offset, 0px); z-index: 60; }
+.site-header { position: relative !important; top: auto !important; }
+.site-header.is-scrolled { background: rgba(6, 17, 37, .9); }
+
+/* Header contents span the full viewport. */
+.site-header { padding-inline: clamp(1rem, 3vw, 2.75rem) !important; }
+.site-header > .cc-header-row.alignwide { max-width: none !important; width: 100%; margin-inline: 0 !important; }
+
+/* Background: the code grid scrolls with the page and fades out over the first screen or so, so it no longer
+   slides behind the section rules lower down. */
+html, body { overflow-x: clip; }
+body { position: relative; }
+body::after { position: absolute !important; inset: auto !important; top: -35vh; left: -30vw; width: 160vw; height: 210vh; transform: rotate(-12deg); transform-origin: 50% 25%;
+	-webkit-mask-image: radial-gradient(ellipse 55% 45% at 60% 32%, #000 0%, rgba(0, 0, 0, .45) 45%, transparent 75%);
+	mask-image: radial-gradient(ellipse 55% 45% at 60% 32%, #000 0%, rgba(0, 0, 0, .45) 45%, transparent 75%); }
+body::before { position: absolute !important; inset: auto !important; top: -20vh; left: -10vw; width: 120vw; height: 150vh; }
+
+/* Lesson bars: always solid, a different object from the main header. */
+.site-header.cc-lesson-bar { background: #040b1a !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-bottom: 1px solid var(--wp--preset--color--border) !important; box-shadow: none !important; }
+.site-header.cc-lesson-bar.is-scrolled { box-shadow: 0 12px 30px -18px rgba(0, 0, 0, .8) !important; }
+.cc-lesson-bar .cc-header-row--lesson { padding-block: 1rem !important; }
+.cc-lesson-bar .pja-input { background: rgba(12, 29, 58, .9); }
+
+/* Lesson heroes: their own band with a stronger code grid and a glow (blue for tutorials, amber for workshops). */
+.cc-lesson-hero { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(180deg, #0b1d3e 0%, #081831 60%, #07142b 100%) !important; border-bottom: 1px solid var(--wp--preset--color--border); padding-block: var(--wp--preset--spacing--70) var(--wp--preset--spacing--60) !important; }
+.cc-lesson-hero::before { content: ""; position: absolute; inset: -50%; z-index: -1; transform: rotate(-12deg); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='168'%3E%3Cpath d='M0 .5H168M0 56.5H168M0 112.5H168M.5 0V168M56.5 0V168M112.5 0V168' fill='none' stroke='%235BA3FF' stroke-opacity='.085'/%3E%3Cg fill='%235BA3FF' fill-opacity='.2' font-family='ui-monospace,Menlo,Consolas,monospace' font-size='11'%3E%3Ctext x='7' y='33'%3E%7B%3C/text%3E%3Ctext x='120' y='33'%3E=%26gt%3B%3C/text%3E%3Ctext x='64' y='90'%3E%26lt%3B/%26gt%3B%3C/text%3E%3Ctext x='9' y='146'%3E01%3C/text%3E%3Ctext x='124' y='146'%3E%3B%3C/text%3E%3Ctext x='66' y='146'%3E( )%3C/text%3E%3C/g%3E%3Cg fill='%23006DFF' fill-opacity='.35'%3E%3Crect x='112' y='56' width='3' height='3'/%3E%3Crect x='0' y='112' width='3' height='3'/%3E%3C/g%3E%3C/svg%3E"); background-size: 168px 168px;
+	-webkit-mask-image: radial-gradient(ellipse 40% 45% at 72% 40%, #000 0%, rgba(0, 0, 0, .4) 55%, transparent 80%);
+	mask-image: radial-gradient(ellipse 40% 45% at 72% 40%, #000 0%, rgba(0, 0, 0, .4) 55%, transparent 80%); }
+.cc-lesson-hero::after { content: ""; position: absolute; z-index: -1; width: 46rem; height: 46rem; right: -12rem; top: -20rem; border-radius: 50%; background: radial-gradient(circle, rgba(0, 109, 255, .30), transparent 65%); pointer-events: none; }
+body.single-workshop .cc-lesson-hero::after { background: radial-gradient(circle, rgba(245, 177, 76, .22), transparent 65%); }
+.cc-lesson-hero h1 { max-width: 22ch; }
+.cc-lesson-hero .wp-block-post-excerpt { max-width: 46rem; }
+.cc-hero-card { background: linear-gradient(135deg, rgba(4, 11, 26, .85) 0%, rgba(245, 177, 76, .08) 100%); }
+
+/* Tiles fill the row evenly. */
+.cc-tiles { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)) !important; }
+
+/* Field lists as cards: what you need, what you learn, takeaways, agenda. */
+.cc-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+.cc-facts > * { margin: 0 !important; }
+.cc-lesson-body .cc-meta-block { background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--border-strong); border-radius: 16px; padding: 1.25rem 1.4rem 1.4rem; }
+.cc-lesson-body .cc-meta-block__title { display: flex; align-items: center; gap: .55rem; margin: 0 0 1rem; padding-bottom: .8rem; border-bottom: 1px solid var(--wp--preset--color--border); }
+.cc-lesson-body .cc-meta-block__title::before { content: ""; width: .5rem; height: .5rem; border-radius: 2px; background: currentColor; }
+.cc-fact--need .cc-meta-list li::before { content: "\2192"; }
+.cc-fact--takeaways { border-left: 3px solid var(--wp--preset--color--primary) !important; }
+.cc-lesson-body .cc-meta-list--ordered { gap: 0; }
+.cc-lesson-body .cc-meta-list--ordered li { padding: .85rem 0 .85rem 2.75rem; border-top: 1px solid var(--wp--preset--color--border); }
+.cc-lesson-body .cc-meta-list--ordered li:first-child { border-top: 0; padding-top: .2rem; }
+.cc-lesson-body .cc-meta-list--ordered li::before { top: .8rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--wp--preset--color--border-strong); font-size: .75rem; color: var(--wp--preset--color--contrast); }
+.cc-lesson-body .cc-meta-list--ordered li:first-child::before { top: .15rem; }
+body.single-workshop .cc-lesson-body .cc-meta-list--ordered li::before { border-color: rgba(245, 177, 76, .55); color: var(--wp--preset--color--amber); }
+body.single-workshop .cc-lesson-body .cc-meta-block__title { color: var(--wp--preset--color--amber); }
+.cc-vault .cc-meta-block { background: none !important; border: 0 !important; padding: 0 !important; }
+
+/* Level labels: plain coloured text, like the other labels on the site. */
+.wp-block-post-terms a[href*="/learning-level/"] { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+
+/* Insight pages: the opening is its own band, the article starts below it. */
+.cc-article-hero { position: relative; background: linear-gradient(180deg, rgba(12, 29, 58, .9), rgba(9, 26, 54, .55)); border-bottom: 1px solid var(--wp--preset--color--border); padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50); }
+.cc-article { padding-top: var(--wp--preset--spacing--50); }
+.cc-kicker--type { color: var(--wp--preset--color--link) !important; padding-right: 1rem; border-right: 1px solid var(--wp--preset--color--border-strong); }
+.cc-standfirst { padding-left: 1.1rem; border-left: 3px solid var(--wp--preset--color--primary); }
+.cc-standfirst p { margin: 0; }
+.cc-byline { border-block: 0; border-top: 1px solid var(--wp--preset--color--border); padding-bottom: 0; }
+.cc-prose { margin-top: 0; }
+
+/* Insight rows: the whole row is a link, with a clear "read" cue. */
+.cc-article-row { position: relative; padding: 1.6rem 1.25rem; margin-inline: -1.25rem; border-radius: 14px; transition: background .2s; }
+.cc-article-row .wp-block-post-title a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.cc-article-row .cc-kicker a { position: relative; z-index: 2; }
+.cc-article-row:hover, .cc-article-row:focus-within { background: rgba(91, 163, 255, .06); }
+.cc-article-row__body::after { content: "Read the essay \2192"; display: inline-block; margin-top: .9rem; font-size: var(--wp--preset--font-size--small); font-weight: 600; color: var(--wp--preset--color--link); transition: transform .2s; }
+.cc-article-row:hover .cc-article-row__body::after { transform: translateX(4px); }
+.cc-section--insights .cc-article-row .wp-block-post-author-name { display: none; }
+
+@media (max-width: 781px) {
+	.site-header { padding-inline: 1rem !important; }
+	.cc-article-row { margin-inline: 0; padding-inline: .5rem; }
+	.cc-lesson-hero { padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50) !important; }
+	.cc-lesson-hero::after { width: 28rem; height: 28rem; right: -14rem; top: -14rem; }
+}
+
+:root { --cc-code-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='168'%3E%3Cpath d='M0 .5H168M0 56.5H168M0 112.5H168M.5 0V168M56.5 0V168M112.5 0V168' fill='none' stroke='%235BA3FF' stroke-opacity='.085'/%3E%3Cg fill='%235BA3FF' fill-opacity='.2' font-family='ui-monospace,Menlo,Consolas,monospace' font-size='11'%3E%3Ctext x='7' y='33'%3E%7B%3C/text%3E%3Ctext x='120' y='33'%3E=%26gt%3B%3C/text%3E%3Ctext x='64' y='90'%3E%26lt%3B/%26gt%3B%3C/text%3E%3Ctext x='9' y='146'%3E01%3C/text%3E%3Ctext x='124' y='146'%3E%3B%3C/text%3E%3Ctext x='66' y='146'%3E( )%3C/text%3E%3C/g%3E%3Cg fill='%23006DFF' fill-opacity='.35'%3E%3Crect x='112' y='56' width='3' height='3'/%3E%3Crect x='0' y='112' width='3' height='3'/%3E%3C/g%3E%3C/svg%3E"); }
+/* Iteration 6b: keep the background layers inside the page so they cannot add empty space below the footer. */
+body::after, body::before { content: none !important; display: none !important; }
+.wp-site-blocks { position: relative; overflow: clip; }
+.wp-site-blocks::after { content: ""; position: absolute; z-index: -2; pointer-events: none; top: -35vh; left: -30vw; width: 160vw; height: 210vh; transform: rotate(-12deg); transform-origin: 50% 25%; background-image: var(--cc-code-tile); background-size: 168px 168px;
+	-webkit-mask-image: radial-gradient(ellipse 55% 45% at 60% 32%, #000 0%, rgba(0, 0, 0, .45) 45%, transparent 75%);
+	mask-image: radial-gradient(ellipse 55% 45% at 60% 32%, #000 0%, rgba(0, 0, 0, .45) 45%, transparent 75%); }
+.wp-site-blocks::before { content: ""; position: absolute; z-index: -1; pointer-events: none; top: -20vh; left: -10vw; width: 120vw; height: 150vh; background: radial-gradient(56rem 30rem at 85% -6%, rgba(0, 109, 255, .22), transparent 62%), radial-gradient(40rem 26rem at 0% 14%, rgba(91, 163, 255, .08), transparent 64%); }
+@media (prefers-reduced-motion: no-preference) { .wp-site-blocks::before { animation: cc-glow 30s ease-in-out infinite; } }
+
+/* ==========================================================================
+   Iteration 7: light theme with dark contrast areas, plain-text labels,
+   new layouts for tutorials, workshops, insights and archives
+   ========================================================================== */
+
+/* Dark areas: header, heroes, the home workshops band and the footer re-point the palette to the dark set. */
+.cc-dark {
+	--wp--preset--color--base: #07142B; --wp--preset--color--surface: #0C1D3A; --wp--preset--color--deep: #091A36;
+	--wp--preset--color--border: #16294A; --wp--preset--color--border-strong: #24406B; --wp--preset--color--contrast: #E8EEF8;
+	--wp--preset--color--muted: #A3B4CC; --wp--preset--color--body: #CBD8EA; --wp--preset--color--link: #5BA3FF;
+	--wp--preset--color--primary: #006DFF; --wp--preset--color--on-primary: #FFFFFF; --wp--preset--color--amber: #F5B14C;
+	color: var(--wp--preset--color--contrast); background-color: var(--wp--preset--color--base);
+}
+.cc-footer.cc-dark { background-color: #040b1a; }
+.site-header.cc-dark { background: #07142B; }
+.site-header.cc-dark.is-scrolled { background: rgba(6, 17, 37, .92); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); }
+
+/* The page itself is light; the code grid now lives only in the dark heroes. */
+.wp-site-blocks::before, .wp-site-blocks::after { content: none !important; }
+body { background-color: var(--wp--preset--color--base); color: var(--wp--preset--color--body); }
+
+/* Dark heroes share one treatment: deep navy, code grid on the right, a soft glow. */
+.cc-hero.cc-dark, .cc-page-hero.cc-dark, .cc-article-hero.cc-dark, .cc-lesson-hero.cc-dark { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(180deg, #07142B 0%, #0a1b3a 70%, #0b1e40 100%) !important; border-bottom: 0; }
+.cc-hero.cc-dark::before, .cc-page-hero.cc-dark::before, .cc-article-hero.cc-dark::before, .cc-lesson-hero.cc-dark::before { content: ""; position: absolute; inset: -50%; z-index: -1; transform: rotate(-12deg); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='168'%3E%3Cpath d='M0 .5H168M0 56.5H168M0 112.5H168M.5 0V168M56.5 0V168M112.5 0V168' fill='none' stroke='%235BA3FF' stroke-opacity='.085'/%3E%3Cg fill='%235BA3FF' fill-opacity='.2' font-family='ui-monospace,Menlo,Consolas,monospace' font-size='11'%3E%3Ctext x='7' y='33'%3E%7B%3C/text%3E%3Ctext x='120' y='33'%3E=%26gt%3B%3C/text%3E%3Ctext x='64' y='90'%3E%26lt%3B/%26gt%3B%3C/text%3E%3Ctext x='9' y='146'%3E01%3C/text%3E%3Ctext x='124' y='146'%3E%3B%3C/text%3E%3Ctext x='66' y='146'%3E( )%3C/text%3E%3C/g%3E%3Cg fill='%23006DFF' fill-opacity='.35'%3E%3Crect x='112' y='56' width='3' height='3'/%3E%3Crect x='0' y='112' width='3' height='3'/%3E%3C/g%3E%3C/svg%3E"); background-size: 168px 168px;
+	-webkit-mask-image: radial-gradient(ellipse 42% 48% at 72% 42%, #000 0%, rgba(0, 0, 0, .4) 55%, transparent 80%);
+	mask-image: radial-gradient(ellipse 42% 48% at 72% 42%, #000 0%, rgba(0, 0, 0, .4) 55%, transparent 80%); }
+.cc-hero.cc-dark::after, .cc-page-hero.cc-dark::after, .cc-article-hero.cc-dark::after, .cc-lesson-hero.cc-dark::after { content: ""; position: absolute; z-index: -1; width: 46rem; height: 46rem; right: -12rem; top: -20rem; border-radius: 50%; background: radial-gradient(circle, rgba(0, 109, 255, .30), transparent 65%); pointer-events: none; }
+body.single-workshop .cc-lesson-hero.cc-dark::after { background: radial-gradient(circle, rgba(245, 177, 76, .22), transparent 65%); }
+.cc-page-hero.cc-dark { padding-block: var(--wp--preset--spacing--70) var(--wp--preset--spacing--60); }
+.cc-page-hero .cc-lede { max-width: 40rem; }
+
+/* Light surfaces: cards lift off the page with a soft shadow. */
+.cc-card-grid > li, .cc-card { border-color: var(--wp--preset--color--border); box-shadow: 0 1px 2px rgba(7, 20, 43, .04), 0 10px 28px -18px rgba(7, 20, 43, .22); }
+.cc-dark .cc-card-grid > li, .cc-dark .cc-card { box-shadow: none; border-color: var(--wp--preset--color--border-strong); }
+.is-style-section-band { background: var(--wp--preset--color--deep); }
+.cc-author-box { background: var(--wp--preset--color--surface); border-color: var(--wp--preset--color--border); }
+.cc-article-row:hover, .cc-article-row:focus-within { background: var(--wp--preset--color--surface); box-shadow: 0 10px 28px -20px rgba(7, 20, 43, .3); }
+
+/* Level colours readable on both light and dark. */
+.wp-block-post-terms a[href*="/learning-level/beginner"] { --lv: #0a8a55; }
+.wp-block-post-terms a[href*="/learning-level/intermediate"] { --lv: #a85f00; }
+.wp-block-post-terms a[href*="/learning-level/advanced"] { --lv: #c62d55; }
+.cc-dark .wp-block-post-terms a[href*="/learning-level/beginner"] { --lv: #3ddc97; }
+.cc-dark .wp-block-post-terms a[href*="/learning-level/intermediate"] { --lv: #f5b14c; }
+.cc-dark .wp-block-post-terms a[href*="/learning-level/advanced"] { --lv: #ff6b8b; }
+
+/* No pills anywhere: every label is plain mono text, like the home page. */
+.is-style-chip, .is-style-chip-amber, .cc-badge, .wp-block-post-terms.is-style-chips a, .cc-back, .wp-block-tag-cloud a { border: 0 !important; background: none !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.is-style-chip, .is-style-chip-amber, .wp-block-post-terms.is-style-chips a, .cc-topic a, .wp-block-tag-cloud a { font-family: var(--wp--preset--font-family--mono); font-size: .72rem !important; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+.is-style-chip, .cc-topic a, .wp-block-post-terms.is-style-chips a { color: var(--wp--preset--color--muted) !important; }
+.is-style-chip-amber { color: var(--wp--preset--color--amber) !important; }
+.cc-back { gap: .4rem; font-size: var(--wp--preset--font-size--small); color: var(--wp--preset--color--muted) !important; }
+.cc-back:hover { color: var(--wp--preset--color--contrast) !important; }
+.cc-type { display: inline-flex; align-items: center; gap: .5rem; margin: 0; font-family: var(--wp--preset--font-family--mono); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--wp--preset--color--link); }
+.cc-type::before { content: ""; width: .5rem; height: .5rem; border-radius: 2px; background: currentColor; }
+.cc-type--workshop { color: var(--wp--preset--color--amber); }
+.cc-labels { gap: .5rem 1.4rem; }
+.cc-labels > * { margin: 0 !important; }
+.cc-labels .wp-block-post-terms a { font-family: var(--wp--preset--font-family--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+
+/* Lesson heroes. */
+.cc-lesson-hero { padding-block: var(--wp--preset--spacing--70) var(--wp--preset--spacing--60) !important; }
+.cc-lesson-hero h1 { margin-block: 1rem .75rem; max-width: 24ch; }
+.cc-lesson-hero .cc-tiles { border-top-color: var(--wp--preset--color--border); }
+.cc-split { gap: var(--wp--preset--spacing--60) !important; }
+.cc-booking { padding: 1.6rem; background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--border-strong); border-radius: 20px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
+.cc-booking > * { margin-block: 0; }
+.cc-booking > * + * { margin-block-start: .5rem; }
+.cc-booking__when { font-family: var(--wp--preset--font-family--heading); font-size: 1.35rem; font-weight: 600; color: var(--wp--preset--color--contrast); }
+.cc-booking__row { margin-block-start: 1.1rem !important; padding-top: 1.1rem; border-top: 1px solid var(--wp--preset--color--border); }
+.cc-booking__row > * { margin: 0; }
+.cc-booking__price { font-family: var(--wp--preset--font-family--heading); font-size: 1.5rem; font-weight: 700; color: var(--wp--preset--color--contrast); }
+.cc-booking__seats, .cc-booking__status { font-family: var(--wp--preset--font-family--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--wp--preset--color--muted); }
+.cc-booking__status { color: #3ddc97; }
+.cc-booking .wp-block-buttons { margin-block-start: 1.25rem !important; }
+.cc-btn-block, .cc-btn-block .wp-block-button__link { width: 100%; text-align: center; }
+
+/* Lesson body: main column plus a sticky side column. */
+.cc-lesson-body { padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--70); }
+.cc-lesson-cols { gap: var(--wp--preset--spacing--60) !important; }
+.cc-lesson-main > * { margin-block: 0; }
+.cc-lesson-main > * + * { margin-block-start: var(--wp--preset--spacing--50); }
+.cc-aside { position: sticky; top: calc(var(--wp-admin--admin-bar--position-offset, 0px) + 6rem); display: flex; flex-direction: column; gap: 1rem; }
+.cc-aside > * { margin: 0 !important; }
+.cc-aside-card { padding: 1.25rem 1.4rem; background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--border); border-radius: 16px; }
+.cc-aside-card > * { margin-block: 0; }
+.cc-aside-card > * + * { margin-block-start: .6rem; }
+.cc-aside-title { margin: 0 0 .9rem !important; font-family: var(--wp--preset--font-family--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--wp--preset--color--muted); }
+.cc-toc-card:has(.cc-toc:empty) { display: none; }
+.cc-toc { display: flex; flex-direction: column; }
+.cc-toc a { display: block; padding: .45rem 0 .45rem .9rem; border-left: 2px solid var(--wp--preset--color--border); color: var(--wp--preset--color--muted); text-decoration: none; font-size: var(--wp--preset--font-size--small); line-height: 1.35; transition: color .2s, border-color .2s; }
+.cc-toc a:hover, .cc-toc a.is-active { color: var(--wp--preset--color--contrast); border-left-color: var(--wp--preset--color--primary); }
+.cc-path-link a { font-weight: 600; text-decoration: none; }
+.cc-facilitator { font-family: var(--wp--preset--font-family--heading); font-size: 1.1rem; font-weight: 600; color: var(--wp--preset--color--contrast); }
+.cc-lesson-body .cc-meta-block { border-color: var(--wp--preset--color--border); }
+.cc-lesson-body .cc-meta-block__title { color: var(--wp--preset--color--link); }
+body.single-workshop .cc-lesson-body .cc-meta-block__title { color: var(--wp--preset--color--amber); }
+.cc-vault { background: #fffaf2; border-color: rgba(168, 95, 0, .25); }
+
+/* Tutorial steps (from Learning Resources) as numbered cards. */
+.learning-resources-tutorial-steps__step { position: relative; margin-block: 1rem 0; padding: 1.4rem 1.5rem 1.5rem 4.4rem; background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--border); border-radius: 16px; }
+.learning-resources-tutorial-steps__title { margin: 0 0 .6rem; font-size: var(--wp--preset--font-size--x-large); color: var(--wp--preset--color--contrast); }
+.learning-resources-tutorial-steps__number { position: absolute; left: 1.3rem; top: 1.35rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center; background: var(--wp--preset--color--primary); color: #fff; font-family: var(--wp--preset--font-family--mono); font-size: .85rem; }
+.learning-resources-tutorial-steps__content > :last-child { margin-bottom: 0; }
+
+/* Archive filters as plain text. */
+.cc-filters { gap: .6rem 1.5rem; margin-top: 2rem !important; padding-top: 1.25rem; border-top: 1px solid var(--wp--preset--color--border); }
+.cc-filters > * { margin: 0 !important; }
+.cc-filter-label { font-family: var(--wp--preset--font-family--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--wp--preset--color--muted); }
+.cc-filters .wp-block-tag-cloud { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
+.cc-filters .wp-block-tag-cloud a { color: var(--wp--preset--color--contrast) !important; }
+.cc-filters .wp-block-tag-cloud a:hover { color: var(--wp--preset--color--link) !important; }
+
+/* Insight pages: dark opening band, light reading column. */
+.cc-article-hero.cc-dark { padding-block: var(--wp--preset--spacing--70) var(--wp--preset--spacing--60); }
+.cc-article-hero .cc-byline { border-top-color: var(--wp--preset--color--border); }
+.cc-article { padding-top: var(--wp--preset--spacing--60); }
+
+@media (max-width: 781px) {
+	.cc-aside { position: static; }
+	.cc-booking { padding: 1.25rem; }
+	.learning-resources-tutorial-steps__step { padding: 1.2rem 1.1rem 1.2rem 3.6rem; }
+	.learning-resources-tutorial-steps__number { left: .9rem; top: 1.15rem; width: 1.9rem; height: 1.9rem; }
+}
+
+/* ==========================================================================
+   Iteration 8: code grid on light cards, no gap under the header on mobile,
+   search as an icon only on mobile
+   ========================================================================== */
+
+/* Light cards pick up the code grid, faintly, from the top-right corner. */
+.cc-card-grid > li, .cc-aside-card, .cc-lesson-body .cc-meta-block, .learning-resources-tutorial-steps__step { isolation: isolate; position: relative; }
+.cc-card-grid > li::before, .cc-aside-card::before, .cc-lesson-body .cc-meta-block::before, .learning-resources-tutorial-steps__step::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background-image: var(--cc-code-tile); background-size: 168px 168px; background-position: right -1px top -1px;
+	-webkit-mask-image: radial-gradient(ellipse 75% 85% at 100% 0%, #000 0%, rgba(0, 0, 0, .35) 45%, transparent 75%);
+	mask-image: radial-gradient(ellipse 75% 85% at 100% 0%, #000 0%, rgba(0, 0, 0, .35) 45%, transparent 75%); }
+.cc-card-grid > li:hover::before { -webkit-mask-image: radial-gradient(ellipse 95% 100% at 100% 0%, #000 0%, rgba(0, 0, 0, .45) 50%, transparent 85%); mask-image: radial-gradient(ellipse 95% 100% at 100% 0%, #000 0%, rgba(0, 0, 0, .45) 50%, transparent 85%); }
+.cc-vault .cc-meta-block::before { content: none; }
+
+@media (max-width: 781px) {
+	/* No light strip between the header and the first (dark) section. */
+	.wp-site-blocks > main, main.wp-block-group { padding-top: 0 !important; padding-bottom: 0 !important; margin-block-start: 0 !important; }
+	.wp-site-blocks > * + * { margin-block-start: 0 !important; }
+
+	/* Search: a single icon on mobile; no ask box row under the header. */
+	.site-header .pja-ask, body.cc-long .site-header .pja-ask { display: none !important; }
+	body.cc-long .site-header:not(.cc-lesson-bar) .cc-header-tools { order: 2; grid-column: auto; justify-self: end; }
+	body.cc-long .site-header:not(.cc-lesson-bar) .cc-header-tools .wp-block-search { display: block !important; }
+	.cc-header-row--lesson { grid-template-columns: minmax(0, 1fr) auto; }
+	.cc-header-row--lesson .cc-header-tools { justify-self: end; }
+	.cc-header-tools .wp-block-search__input { width: 9rem; }
+}
+
+/* ==========================================================================
+   Iteration 9: violet workshop accent; tutorial and workshop bars are
+   see-through over the hero's code grid and turn to glass once scrolled
+   ========================================================================== */
+
+/* Workshop accent: violet instead of amber. */
+.cc-dark { --wp--preset--color--amber: #A99BFF; }
+.cc-btn-amber .wp-block-button__link { background: var(--wp--preset--color--amber); color: #ffffff; }
+.cc-dark .cc-btn-amber .wp-block-button__link { background: #7B61FF; color: #ffffff; }
+.cc-btn-amber .wp-block-button__link:hover { box-shadow: 0 10px 24px -10px rgba(123, 97, 255, .6); }
+body.single-workshop .cc-lesson-hero.cc-dark::after { background: radial-gradient(circle, rgba(123, 97, 255, .30), transparent 65%) !important; }
+.cc-vault { background: #f7f5ff !important; border-color: rgba(91, 63, 224, .22) !important; }
+.cc-vault li:has(a):hover { border-color: var(--wp--preset--color--amber); }
+body.single-workshop .cc-lesson-body .cc-meta-list--ordered li::before { border-color: rgba(91, 63, 224, .45) !important; color: var(--wp--preset--color--amber) !important; }
+.cc-workshop-bar .cc-back:hover { color: var(--wp--preset--color--contrast) !important; }
+
+/* Lesson bars: transparent over the hero (so its code grid shows through), glass once you scroll. */
+body.single-tutorial .wp-site-blocks > main, body.single-workshop .wp-site-blocks > main { margin-top: calc(-1 * var(--cc-bar-h, 4.3rem)) !important; }
+body.single-tutorial .cc-lesson-hero.cc-dark, body.single-workshop .cc-lesson-hero.cc-dark { padding-top: calc(var(--wp--preset--spacing--70) + var(--cc-bar-h, 4.3rem)) !important; }
+.site-header.cc-lesson-bar { background: transparent !important; border-bottom: 0 !important; box-shadow: none !important; transition: background .3s, box-shadow .3s; }
+.site-header.cc-lesson-bar.is-scrolled { background: rgba(6, 17, 37, .88) !important; -webkit-backdrop-filter: blur(16px) saturate(150%) !important; backdrop-filter: blur(16px) saturate(150%) !important; box-shadow: 0 12px 30px -18px rgba(0, 0, 0, .7) !important; }
+.cc-lesson-hero.cc-dark::before { -webkit-mask-image: radial-gradient(ellipse 48% 60% at 72% 30%, #000 0%, rgba(0, 0, 0, .4) 55%, transparent 82%) !important; mask-image: radial-gradient(ellipse 48% 60% at 72% 30%, #000 0%, rgba(0, 0, 0, .4) 55%, transparent 82%) !important; }
+
+@media (max-width: 781px) {
+	body.single-tutorial .cc-lesson-hero.cc-dark, body.single-workshop .cc-lesson-hero.cc-dark { padding-top: calc(var(--wp--preset--spacing--60) + var(--cc-bar-h, 3.6rem)) !important; }
 }

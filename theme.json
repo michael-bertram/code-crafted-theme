@@ -8,47 +8,47 @@
 				{
 					"slug": "base",
 					"name": "Base",
-					"color": "#07142B"
+					"color": "#F4F7FC"
 				},
 				{
 					"slug": "surface",
 					"name": "Surface",
-					"color": "#0C1D3A"
+					"color": "#FFFFFF"
 				},
 				{
 					"slug": "deep",
 					"name": "Deep",
-					"color": "#091A36"
+					"color": "#EAF0F8"
 				},
 				{
 					"slug": "border",
 					"name": "Border",
-					"color": "#16294A"
+					"color": "#DCE4F0"
 				},
 				{
 					"slug": "border-strong",
 					"name": "Border strong",
-					"color": "#24406B"
+					"color": "#C2CEE0"
 				},
 				{
 					"slug": "contrast",
 					"name": "Text",
-					"color": "#E8EEF8"
+					"color": "#07142B"
 				},
 				{
 					"slug": "muted",
 					"name": "Muted",
-					"color": "#A3B4CC"
+					"color": "#4E5D78"
 				},
 				{
 					"slug": "body",
 					"name": "Body",
-					"color": "#CBD8EA"
+					"color": "#24344F"
 				},
 				{
 					"slug": "link",
 					"name": "Link",
-					"color": "#5BA3FF"
+					"color": "#0058D6"
 				},
 				{
 					"slug": "primary",
@@ -62,8 +62,8 @@
 				},
 				{
 					"slug": "amber",
-					"name": "Workshop amber",
-					"color": "#F5B14C"
+					"name": "Workshop",
+					"color": "#5B3FE0"
 				}
 			],
 			"defaultPalette": false,
@@ -123,17 +123,50 @@
 				{
 					"slug": "heading",
 					"name": "Space Grotesk",
-					"fontFamily": "\"Space Grotesk\", system-ui, -apple-system, \"Segoe UI\", sans-serif"
+					"fontFamily": "\"Space Grotesk\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Space Grotesk",
+							"fontWeight": "300 700",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/SpaceGrotesk-latin-variable.woff2"
+							]
+						}
+					]
 				},
 				{
 					"slug": "body",
 					"name": "Inter",
-					"fontFamily": "Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+					"fontFamily": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Inter",
+							"fontWeight": "100 900",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/Inter-latin-variable.woff2"
+							]
+						}
+					]
 				},
 				{
 					"slug": "mono",
 					"name": "JetBrains Mono",
-					"fontFamily": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+					"fontFamily": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+					"fontFace": [
+						{
+							"fontFamily": "JetBrains Mono",
+							"fontWeight": "100 800",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/JetBrainsMono-latin-variable.woff2"
+							]
+						}
+					]
 				},
 				{
 					"slug": "accent",
@@ -156,12 +189,12 @@
 				{
 					"slug": "x-small",
 					"name": "XS",
-					"size": "0.8125rem"
+					"size": "0.75rem"
 				},
 				{
 					"slug": "small",
 					"name": "S",
-					"size": "0.9375rem"
+					"size": "0.875rem"
 				},
 				{
 					"slug": "medium",
@@ -171,40 +204,41 @@
 				{
 					"slug": "large",
 					"name": "L",
-					"size": "1.25rem",
+					"size": "1.125rem",
 					"fluid": {
-						"min": "1.125rem",
-						"max": "1.25rem"
+						"min": "1rem",
+						"max": "1.125rem"
 					}
 				},
 				{
 					"slug": "x-large",
 					"name": "XL",
-					"size": "1.75rem",
+					"size": "1.5rem",
 					"fluid": {
-						"min": "1.5rem",
-						"max": "1.75rem"
+						"min": "1.25rem",
+						"max": "1.5rem"
 					}
 				},
 				{
 					"slug": "xx-large",
 					"name": "2XL",
-					"size": "2.875rem",
+					"size": "2.25rem",
 					"fluid": {
-						"min": "2rem",
-						"max": "2.875rem"
+						"min": "1.75rem",
+						"max": "2.25rem"
 					}
 				},
 				{
 					"slug": "huge",
 					"name": "Hero",
-					"size": "3.75rem",
+					"size": "3rem",
 					"fluid": {
-						"min": "2.5rem",
-						"max": "3.75rem"
+						"min": "2.25rem",
+						"max": "3rem"
 					}
 				}
-			]
+			],
+			"defaultFontSizes": false
 		},
 		"custom": {
 			"radius": {
@@ -235,7 +269,7 @@
 			"text": "var(--wp--preset--color--contrast)"
 		},
 		"typography": {
-			"fontFamily": "var(--wp--preset--font-family--body)",
+			"fontFamily": "var:preset|font-family|body",
 			"fontSize": "var(--wp--preset--font-size--medium)",
 			"lineHeight": "1.6"
 		},

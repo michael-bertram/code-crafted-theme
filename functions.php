@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CODE_CRAFTED_VERSION', '0.1.2' );
+define( 'CODE_CRAFTED_VERSION', '0.1.11' );
 
 require_once get_template_directory() . '/inc/block-styles.php';
 require_once get_template_directory() . '/inc/fields.php';
