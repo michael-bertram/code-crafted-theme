@@ -1,0 +1,74 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"title": "Dark",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Base",
+					"color": "#07142B"
+				},
+				{
+					"slug": "surface",
+					"name": "Surface",
+					"color": "#0C1D3A"
+				},
+				{
+					"slug": "deep",
+					"name": "Deep",
+					"color": "#091A36"
+				},
+				{
+					"slug": "border",
+					"name": "Border",
+					"color": "#16294A"
+				},
+				{
+					"slug": "border-strong",
+					"name": "Border strong",
+					"color": "#24406B"
+				},
+				{
+					"slug": "contrast",
+					"name": "Text",
+					"color": "#E8EEF8"
+				},
+				{
+					"slug": "muted",
+					"name": "Muted",
+					"color": "#A3B4CC"
+				},
+				{
+					"slug": "body",
+					"name": "Body",
+					"color": "#CBD8EA"
+				},
+				{
+					"slug": "link",
+					"name": "Link",
+					"color": "#5BA3FF"
+				},
+				{
+					"slug": "primary",
+					"name": "Primary",
+					"color": "#006DFF"
+				},
+				{
+					"slug": "on-primary",
+					"name": "On primary",
+					"color": "#FFFFFF"
+				},
+				{
+					"slug": "amber",
+					"name": "Workshop",
+					"color": "#A99BFF"
+				}
+			]
+		}
+	},
+	"styles": {
+		"css": ".wp-block-post-terms a[href*='/learning-level/beginner']{--lv:#3ddc97}.wp-block-post-terms a[href*='/learning-level/intermediate']{--lv:#f5b14c}.wp-block-post-terms a[href*='/learning-level/advanced']{--lv:#ff6b8b}.cc-card-grid > li,.cc-card{box-shadow:none;border-color:var(--wp--preset--color--border-strong)}.cc-vault{background:rgba(123,97,255,.08)!important;border-color:rgba(169,155,255,.3)!important}.cc-btn-amber .wp-block-button__link{background:#7B61FF;color:#fff}.cc-section--workshops.cc-dark{background-color:#0a1b3a}.cc-article-row:hover,.cc-article-row:focus-within{box-shadow:none}"
+	}
+}

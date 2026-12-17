@@ -1,6 +1,6 @@
 # Code Crafted (block theme)
 
-A technical block theme for learning platforms: tutorials, workshops, learning paths and insights, plus a one-page home navigated by anchor links. Light pages with dark, code-patterned heroes, a dark header and footer, and a violet accent for workshops. Built from the Code Crafted mockups.
+A technical block theme for learning platforms: tutorials, workshops, learning paths and insights, plus a one-page home navigated by anchor links. Light pages with dark, code-patterned heroes, a dark header and footer, and a violet accent for workshops. Built from the Code Crafted mockups. The home page is the `code-crafted/home-learning-site` pattern (hero with an animated editor, then numbered Tutorials, Workshops and Insights sections). A Dark style variation brings back the all-dark look (Site Editor → Styles → Browse styles).
 
 **Requires** WordPress 6.7+, PHP 7.4+. Pair it with the **Learning Resources** plugin (0.3.0+, `feature/theme-foundation` branch until merged) for content types and fields. Without the plugin the theme works as a normal blog theme: menu items and buttons that point at tutorials or workshops are hidden, the front page's workshops section is hidden, and admins who can manage plugins see one dismissible notice suggesting it.
 
@@ -19,7 +19,7 @@ A technical block theme for learning platforms: tutorials, workshops, learning p
 
 **Parts**: `header` (sticky, search, CSS-only reading progress on tutorials), `footer`, `cta-strip`, and query cards `card-tutorial`, `card-workshop`, `card-post`, `card-lesson`.
 
-**Patterns** (categories "Code Crafted: …"): `hero-cta`, `learning-paths`, `upcoming-workshops`, `testimonials`, `team`, `pricing`, `faq`, `newsletter`. The front page is just these in order. Each section has an anchor id: `home`, `paths`, `workshops`, `stories`, `team`, `pricing`, `faq`, `newsletter`. Use each pattern once per page, or the ids will clash.
+**Patterns** (categories "Code Crafted: …"): `home-learning-site` (the front page: anchors `home`, `tutorials`, `workshops`, `insights`, which the header links jump to), plus section patterns `hero-cta`, `learning-paths`, `upcoming-workshops`, `testimonials`, `team`, `pricing`, `faq`, `newsletter` for building other pages (anchors `home`, `paths`, `workshops`, `stories`, `team`, `pricing`, `faq`, `newsletter`). Use each anchored section once per page, or the ids will clash.
 
 **Block styles**: Group (Card, Callout, Section band), Paragraph (Eyebrow, Chip, Chip workshop, Monospace), Post terms (Chips).
 
@@ -65,6 +65,6 @@ Space Grotesk, Inter and JetBrains Mono are named in `theme.json` with system fa
 
 ## Brand assets
 
-- **Logo:** `patterns/logo.php` (hand-written, not generated) shows `assets/images/code-crafted-logo-on-dark.png` on the dark theme and the on-light version in the Light style variation. Used in the header and footer. Replace the two PNGs to rebrand.
+- **Logo:** `patterns/logo.php` (hand-written, not generated) shows `assets/images/code-crafted-logo-on-dark.png` (the header and footer are always dark); the on-light version is kept for light surfaces. Used in the header and footer. Replace the two PNGs to rebrand.
 - **Font:** "Saved By Zero" (CC0) is bundled as `assets/fonts/SavedByZero-Regular.woff` and available as the *Accent* font preset and the paragraph style *Handwritten note*. Use it sparingly.
 - **Licence note:** the code is GPL-2.0-or-later; the name and logo are brand assets, not GPL. Originals live in `brand/`. See `brand/README.md`. For a WordPress.org theme-directory build, exclude `brand/` and the logo (`.distignore`).
