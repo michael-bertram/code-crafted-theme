@@ -3,7 +3,7 @@ Theme Name: Code Crafted
 Theme URI: https://github.com/michael-bertram/code-crafted
 Author: Michael Bertram
 Description: A technical block theme for learning platforms, with light pages and dark, code-patterned heroes: tutorials, workshops, learning paths and insights, plus a one-page home with anchor navigation. Designed to pair with the Learning Resources plugin, and ready for AI readers through semantic markup and structured data.
-Version: 0.1.11
+Version: 0.1.12
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 7.4
@@ -782,3 +782,22 @@ body.single-tutorial .cc-lesson-hero.cc-dark, body.single-workshop .cc-lesson-he
 @media (max-width: 781px) {
 	body.single-tutorial .cc-lesson-hero.cc-dark, body.single-workshop .cc-lesson-hero.cc-dark { padding-top: calc(var(--wp--preset--spacing--60) + var(--cc-bar-h, 3.6rem)) !important; }
 }
+
+/* ==========================================================================
+   Iteration 10: workshop registration form (Learning Resources 0.4+) in the booking card
+   ========================================================================== */
+.cc-booking .cc-register { margin-block-start: 1.25rem !important; }
+.cc-register .lr-register__form { gap: .7rem; }
+.cc-register .lr-register__field label { font-family: var(--wp--preset--font-family--mono); font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--wp--preset--color--muted); }
+.cc-register .lr-register__field input { background: var(--wp--preset--color--base); border: 1px solid var(--wp--preset--color--border-strong); border-radius: 10px; color: var(--wp--preset--color--contrast); padding: .7rem .85rem; transition: border-color .2s, box-shadow .2s; }
+.cc-register .lr-register__field input:focus { outline: none; border-color: #7B61FF; box-shadow: 0 0 0 4px rgba(123, 97, 255, .25); }
+.cc-register .lr-register__consent { color: var(--wp--preset--color--muted); }
+.cc-register .lr-register__consent a { color: var(--wp--preset--color--link); }
+.cc-register .lr-register__consent input { accent-color: #7B61FF; }
+.cc-register .lr-register__button { background: #7B61FF; color: #fff; border: 0; border-radius: 10px; padding: .8rem 1rem; font-weight: 600; transition: transform .2s, box-shadow .2s; }
+.cc-register .lr-register__button:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgba(123, 97, 255, .7); }
+.cc-register .lr-register__full { color: var(--wp--preset--color--amber); font-family: var(--wp--preset--font-family--mono); font-size: .75rem; letter-spacing: .04em; }
+.cc-register .lr-register__message { border-radius: 10px; border-color: rgba(61, 220, 151, .5); background: rgba(61, 220, 151, .08); color: var(--wp--preset--color--contrast); }
+.cc-register .lr-register__message.is-error { border-color: rgba(255, 107, 139, .55); background: rgba(255, 107, 139, .08); }
+.cc-register .lr-register__link { width: 100%; background: #7B61FF; color: #fff; border-radius: 10px; }
+.cc-register .lr-register__closed { color: var(--wp--preset--color--muted); }
