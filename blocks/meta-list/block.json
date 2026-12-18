@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "code-crafted/meta-list",
+	"title": "Field list",
+	"category": "theme",
+	"icon": "editor-ul",
+	"description": "Shows a list field from the current post, such as key takeaways, prerequisites, outcomes, workshop sessions or materials.",
+	"keywords": [ "takeaways", "prerequisites", "outcomes", "materials", "sessions", "field" ],
+	"textdomain": "code-crafted",
+	"usesContext": [ "postId" ],
+	"attributes": {
+		"metaKey": { "type": "string", "default": "tutorial_key_takeaways" },
+		"title": { "type": "string", "default": "" },
+		"ordered": { "type": "boolean", "default": false }
+	},
+	"supports": { "html": false, "spacing": { "margin": true, "padding": true }, "color": { "background": true, "text": true } },
+	"editorScript": "file:./editor.js",
+	"render": "file:./render.php"
+}

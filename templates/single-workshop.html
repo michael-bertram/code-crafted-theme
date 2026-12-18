@@ -1,0 +1,56 @@
+<!-- wp:template-part {"slug":"header-workshop","tagName":"header"} /-->
+<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
+<main class="wp-block-group"><!-- wp:group {"tagName":"section","align":"full","className":"cc-lesson-hero cc-dark","layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull cc-lesson-hero cc-dark"><!-- wp:columns {"verticalAlignment":"center","align":"wide","className":"cc-split"} -->
+<div class="wp-block-columns alignwide are-vertically-aligned-center cc-split"><!-- wp:column {"verticalAlignment":"center","width":"58%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:58%"><!-- wp:group {"className":"cc-labels","layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group cc-labels"><!-- wp:paragraph {"className":"cc-type cc-type--workshop"} -->
+<p class="cc-type cc-type--workshop">Workshop</p>
+<!-- /wp:paragraph --><!-- wp:post-terms {"term":"learning_level"} /--><!-- wp:post-terms {"term":"learning_topic","className":"cc-topic"} /--></div>
+<!-- /wp:group --><!-- wp:post-title {"level":1,"fontSize":"xx-large"} /--><!-- wp:post-excerpt {"excerptLength":40,"fontSize":"large","textColor":"muted"} /--></div>
+<!-- /wp:column --><!-- wp:column {"verticalAlignment":"center","width":"42%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:42%"><!-- wp:group {"className":"cc-booking","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-booking"><!-- wp:paragraph {"className":"cc-aside-title"} -->
+<p class="cc-aside-title">Next session</p>
+<!-- /wp:paragraph --><!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"code-crafted/fmt","args":{"key":"workshop_start","format":"datetime"}}}},"className":"cc-meta cc-booking__when"} -->
+<p class="cc-meta cc-booking__when"></p>
+<!-- /wp:paragraph --><!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"code-crafted/fmt","args":{"key":"workshop_format","format":"label"}}}},"className":"cc-meta","textColor":"muted","fontSize":"small"} -->
+<p class="cc-meta has-muted-color has-text-color has-small-font-size"></p>
+<!-- /wp:paragraph --><!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"code-crafted/fmt","args":{"key":"workshop_venue","format":"text"}}}},"className":"cc-meta","textColor":"muted","fontSize":"small"} -->
+<p class="cc-meta has-muted-color has-text-color has-small-font-size"></p>
+<!-- /wp:paragraph --><!-- wp:group {"className":"cc-booking__row","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+<div class="wp-block-group cc-booking__row"><!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"code-crafted/fmt","args":{"key":"workshop_price","format":"text"}}}},"className":"cc-meta cc-booking__price"} -->
+<p class="cc-meta cc-booking__price"></p>
+<!-- /wp:paragraph --><!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"code-crafted/fmt","args":{"key":"workshop_seats_remaining","format":"seats"}}}},"className":"cc-meta cc-booking__seats"} -->
+<p class="cc-meta cc-booking__seats"></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --><!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"code-crafted/fmt","args":{"key":"workshop_status","format":"status"}}}},"className":"cc-meta cc-booking__status"} -->
+<p class="cc-meta cc-booking__status"></p>
+<!-- /wp:paragraph --><!-- wp:learning-resources/workshop-register {"className":"cc-register"} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></section>
+<!-- /wp:group --><!-- wp:group {"align":"full","className":"cc-lesson-body","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull cc-lesson-body"><!-- wp:columns {"align":"wide","className":"cc-lesson-cols"} -->
+<div class="wp-block-columns alignwide cc-lesson-cols"><!-- wp:column {"width":"64%","className":"cc-lesson-main"} -->
+<div class="wp-block-column cc-lesson-main" style="flex-basis:64%"><!-- wp:post-featured-image {"aspectRatio":"16/9"} /--><!-- wp:post-content {"className":"cc-prose","layout":{"type":"default"}} /--><!-- wp:code-crafted/meta-list {"metaKey":"workshop_sessions","title":"Agenda","ordered":true} /--></div>
+<!-- /wp:column --><!-- wp:column {"width":"36%"} -->
+<div class="wp-block-column" style="flex-basis:36%"><!-- wp:group {"className":"cc-aside","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-aside"><!-- wp:group {"anchor":"materials","className":"cc-vault","layout":{"type":"default"}} -->
+<div id="materials" class="wp-block-group cc-vault"><!-- wp:code-crafted/meta-list {"metaKey":"workshop_materials","title":"Workshop materials"} /--></div>
+<!-- /wp:group --><!-- wp:group {"className":"cc-aside-card","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-aside-card"><!-- wp:paragraph {"className":"cc-aside-title"} -->
+<p class="cc-aside-title">Facilitator</p>
+<!-- /wp:paragraph --><!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"code-crafted/fmt","args":{"key":"workshop_facilitator_name","format":"text"}}}},"className":"cc-meta cc-facilitator"} -->
+<p class="cc-meta cc-facilitator"></p>
+<!-- /wp:paragraph --><!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"code-crafted/fmt","args":{"key":"workshop_facilitator_bio","format":"text"}}}},"className":"cc-meta","textColor":"muted","fontSize":"small"} -->
+<p class="cc-meta has-muted-color has-text-color has-small-font-size"></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --><!-- wp:paragraph {"className":"cc-more"} -->
+<p class="cc-more"><a href="/workshops/">All workshops</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group --></main>
+<!-- /wp:group --><!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

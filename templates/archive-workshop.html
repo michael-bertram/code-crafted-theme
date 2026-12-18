@@ -1,0 +1,25 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
+<main class="wp-block-group"><!-- wp:group {"tagName":"section","align":"full","className":"cc-page-hero cc-dark","layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull cc-page-hero cc-dark"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"cc-marker"} -->
+<p class="cc-marker"><span>/</span>workshops</p>
+<!-- /wp:paragraph --><!-- wp:heading {"level":1,"className":"has-stop","fontSize":"huge"} -->
+<h1 class="wp-block-heading has-stop has-huge-font-size">Workshops</h1>
+<!-- /wp:heading --><!-- wp:paragraph {"className":"cc-lede","textColor":"muted","fontSize":"large"} -->
+<p class="cc-lede has-muted-color has-text-color has-large-font-size">Live, hands-on sessions with a facilitator. Soonest first.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></section>
+<!-- /wp:group --><!-- wp:group {"tagName":"section","align":"full","className":"cc-section","layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull cc-section"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide"><!-- wp:query {"queryId":1,"query":{"perPage":9,"pages":0,"offset":0,"postType":"workshop","order":"asc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"is-upcoming-workshops"} -->
+<div class="wp-block-query is-upcoming-workshops"><!-- wp:post-template {"className":"cc-card-grid is-upcoming-workshops","layout":{"type":"grid","columnCount":3}} --><!-- wp:template-part {"slug":"card-workshop"} /-->
+<!-- /wp:post-template --><!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>No workshops are scheduled right now.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group --></section>
+<!-- /wp:group --></main>
+<!-- /wp:group --><!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
