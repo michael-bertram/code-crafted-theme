@@ -47,34 +47,62 @@ $code_crafted_head = static function ( $num, $id, $title, $lede ) {
 ?>
 <!-- wp:group {"className":"cc-guide","layout":{"type":"constrained","contentSize":"880px"}} -->
 <div class="wp-block-group cc-guide"><!-- wp:paragraph {"className":"cc-lede","fontSize":"large"} -->
-<p class="cc-lede has-large-font-size">Everything the Code Crafted theme does, what each companion plugin adds, and where to change things. Keep this page as a reference, or delete it once your site is set up.</p>
+<p class="cc-lede has-large-font-size">Code Crafted is made for one-page sites: stacked sections that visitors reach with a click or a question. This guide covers how that works, what each companion plugin adds, and where to change things. Keep this page as a reference, or delete it once your site is set up.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"className":"cc-guide-toc","layout":{"type":"default"}} -->
 <div class="wp-block-group cc-guide-toc"><!-- wp:paragraph {"className":"cc-note__title"} -->
 <p class="cc-note__title">On this page</p>
 <!-- /wp:paragraph --><!-- wp:list {"ordered":true} -->
-<ol class="wp-block-list"><!-- wp:list-item --><li><a href="#getting-started">Getting started</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#plugins">Companion plugins</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#templates">Templates and parts</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#patterns">Patterns</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#styles">Styles, colours and fonts</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#navigation">Navigation and anchors</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#fields">Fields and the Field list block</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#ai">AI and agents</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#accessibility">Accessibility and privacy</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#credits">Credits</a></li><!-- /wp:list-item --></ol>
+<ol class="wp-block-list"><!-- wp:list-item --><li><a href="#one-page">Building a one-page site</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#getting-started">Getting started</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#plugins">Companion plugins</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#templates">Templates and parts</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#patterns">Patterns</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#styles">Styles, colours and fonts</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#fields">Fields and the Field list block</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#ai">AI and agents</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#accessibility">Accessibility and privacy</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#credits">Credits</a></li><!-- /wp:list-item --></ol>
 <!-- /wp:list --></div>
 <!-- /wp:group -->
 
-<?php echo $code_crafted_head( '01', 'getting-started', 'Getting started', 'Code Crafted is a block theme. Everything you see is made of blocks that you edit in Appearance > Editor, with no code and no build step.' ); ?>
+<?php
+echo $code_crafted_head( '01', 'one-page', 'Building a one-page site', 'The theme\'s main idea. Your home page is a stack of sections, the menu links to each one, and visitors jump between them instead of loading new pages.' );
+?>
 <!-- wp:list {"ordered":true} -->
-<ol class="wp-block-list"><!-- wp:list-item --><li>Activate the theme. It works on its own as a blog theme: posts appear as Insights.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Install Learning Resources if you want tutorials and workshops. Links and sections for them stay hidden until it is active.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Edit the front page in Appearance > Editor > Templates > Front page. It is built from the Home: learning site tour pattern, which explains each section as you go.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Set your colours and fonts in Appearance > Editor > Styles, and your menus in the Header and Footer template parts.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Replace the example text. Patterns use labelled placeholders, never invented names, quotes or prices.</li><!-- /wp:list-item --></ol>
+<ol class="wp-block-list"><!-- wp:list-item --><li><strong>Stack sections.</strong> Build the page from Code Crafted patterns. Each pattern is a section with a ready-made anchor (below).</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>Link the menu.</strong> Point header links at the anchors, such as <code>/#workshops</code>. On the page they jump to the section; from any other page they bring the visitor back to it.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>Install Page Jump Assistant (recommended).</strong> It adds the ask box in the header, so visitors can type a question and glide to the section that answers it, and it smooths every jump between sections. Without it, links still jump with the browser's normal scroll and the ask box is not shown.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>Help the ask box choose.</strong> Select a section's Group and fill in Page Jump keywords in its settings, for example "pricing, plans, cost". It works with keyword matching alone, and uses AI when a connector is set up.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>Link out for detail.</strong> Sections give the overview. A single tutorial, workshop or insight opens on its own page with its own template.</li><!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+<?php
+echo $code_crafted_table(
+	array( 'Section', 'Anchor', 'Pattern' ),
+	array(
+		array( 'Hero', '<code>#home</code>', 'Hero with call to action, or the hero of the home tour' ),
+		array( 'How one-page works', '<code>#one-page</code>', 'Home: learning site tour' ),
+		array( 'Tutorials', '<code>#tutorials</code>', 'Home: learning site tour' ),
+		array( 'Learning paths', '<code>#paths</code>', 'Learning paths grid' ),
+		array( 'Workshops', '<code>#workshops</code>', 'Upcoming workshops and schedule, or the home tour' ),
+		array( 'Insights', '<code>#insights</code>', 'Home: learning site tour' ),
+		array( 'Team', '<code>#team</code>', 'Team' ),
+		array( 'Learner stories', '<code>#stories</code>', 'Testimonials' ),
+		array( 'Pricing', '<code>#pricing</code>', 'Pricing tiers' ),
+		array( 'Questions', '<code>#faq</code>', 'FAQ' ),
+		array( 'Newsletter', '<code>#newsletter</code>', 'Newsletter signup' ),
+	)
+);
+?>
+<!-- wp:paragraph {"className":"cc-empty"} -->
+<p class="cc-empty">Each anchor must appear once per page. The home tour already uses #home and #workshops, so add the Hero and Upcoming workshops patterns to other pages, or change their anchors in Block settings &gt; Advanced &gt; HTML anchor. The theme leaves room under the sticky header, so a heading is never hidden after a jump.</p>
+<!-- /wp:paragraph -->
+
+<?php echo $code_crafted_head( '02', 'getting-started', 'Getting started', 'Code Crafted is a block theme. Everything you see is made of blocks that you edit in Appearance > Editor, with no code and no build step.' ); ?>
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item --><li>Activate the theme. It works on its own, as a one-page site or a regular blog: posts appear as Insights.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Install Page Jump Assistant for the full one-page experience: the ask box and smooth jumps.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Install Learning Resources if you want tutorials and workshops. Links and sections for them stay hidden until it is active.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Edit the front page in Appearance > Editor > Templates > Front page. It is built from the Home: learning site tour pattern, which explains each section as you go.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Set your colours and fonts in Appearance > Editor > Styles, and your menus in the Header and Footer template parts.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Replace the example text. Patterns use labelled placeholders, never invented names, quotes or prices.</li><!-- /wp:list-item --></ol>
 <!-- /wp:list -->
 
 <?php
-echo $code_crafted_head( '02', 'plugins', 'Companion plugins', 'All of these are optional. The theme checks for each one and shows nothing broken when it is missing.' );
+echo $code_crafted_head( '03', 'plugins', 'Companion plugins', 'All of these are optional, though Page Jump Assistant is what makes the one-page experience complete. The theme checks for each one and shows nothing broken when it is missing.' );
 echo $code_crafted_table(
 	array( 'Plugin', 'What it adds', 'Without it' ),
 	array(
 		array( 'Learning Resources (recommended)', 'Tutorial and Workshop post types, Modules (learning paths), Levels and Topics, lesson fields, workshop registration with a waitlist, Learning reports, structured data, an optional llms.txt and read-only abilities for AI agents.', 'The theme works as a blog. Tutorial and workshop links, buttons and the home Workshops section are hidden, and the home Tutorials section explains how to add them.' ),
 		array( 'Intelligent Code Assistant (optional)', 'AI help inside code examples: explain the code, explain a line, knowledge checks and suggested questions, plus Reader Insights on where readers get stuck.', 'Code blocks are ordinary code blocks.' ),
-		array( 'Page Jump Assistant (optional)', 'Smoother jumps to sections on the same page, and an Ask box block that takes visitors to the section that answers their question. For navigation only.', 'Anchor links still jump to their sections with the browser\'s normal scroll.' ),
+		array( 'Page Jump Assistant (recommended for one-page sites)', 'Smooth jumps between sections, and the ask box in the header that takes visitors to the section that answers their question. For navigation only.', 'Anchor links still jump to their sections with the browser\'s normal scroll. The ask box is not shown.' ),
 		array( 'An AI connector (optional)', 'The AI features above use the WordPress AI Client. Connect a provider once under Settings > Connectors, for example the WP Engine AI Connector.', 'Intelligent Code Assistant\'s AI features need a connector. Page Jump Assistant falls back to keyword matching.' ),
 	)
 );
-echo $code_crafted_head( '03', 'templates', 'Templates and parts', 'Each kind of page has its own template. Edit them in Appearance > Editor > Templates.' );
+echo $code_crafted_head( '04', 'templates', 'Templates and parts', 'Each kind of page has its own template. Edit them in Appearance > Editor > Templates.' );
 echo $code_crafted_table(
 	array( 'Template', 'Used for' ),
 	array(
@@ -97,7 +125,7 @@ echo $code_crafted_table(
 		array( 'Card parts', 'How tutorials, workshops, lessons and posts appear in lists. Change a card once and every list follows.' ),
 	)
 );
-echo $code_crafted_head( '04', 'patterns', 'Patterns', 'Ready-made sections in the block inserter under the Code Crafted categories. Insert one, then replace the placeholder text.' );
+echo $code_crafted_head( '05', 'patterns', 'Patterns', 'Ready-made sections in the block inserter under the Code Crafted categories. Insert one, then replace the placeholder text.' );
 echo $code_crafted_table(
 	array( 'Pattern', 'Category', 'Notes' ),
 	array(
@@ -113,7 +141,7 @@ echo $code_crafted_table(
 		array( 'Theme guide', 'Guide', 'This page.' ),
 	)
 );
-echo $code_crafted_head( '05', 'styles', 'Styles, colours and fonts', 'Design settings live in theme.json, so the Styles panel controls them all.' );
+echo $code_crafted_head( '06', 'styles', 'Styles, colours and fonts', 'Design settings live in theme.json, so the Styles panel controls them all.' );
 echo $code_crafted_table(
 	array( 'Setting', 'Details' ),
 	array(
@@ -137,11 +165,6 @@ echo $code_crafted_table(
 <!-- wp:paragraph {"className":"cc-empty"} -->
 <p class="cc-empty">Add a class in Block settings &gt; Advanced &gt; Additional CSS class(es).</p>
 <!-- /wp:paragraph -->
-
-<?php echo $code_crafted_head( '06', 'navigation', 'Navigation and anchors', 'Long pages are split into sections with anchors, so links can go straight to them.' ); ?>
-<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item --><li>The header menu links to sections of the home page, such as <code>/#tutorials</code>. On the home page itself these become same-page jumps.</li><!-- /wp:list-item --><!-- wp:list-item --><li>To add your own, select a Group, open Block settings &gt; Advanced and fill in HTML anchor. Then link to <code>#your-anchor</code>.</li><!-- /wp:list-item --><!-- wp:list-item --><li>The theme leaves room under the sticky header, so a section heading is never hidden when you jump to it.</li><!-- /wp:list-item --><!-- wp:list-item --><li>With Page Jump Assistant, sections inside main with an anchor are indexed for its Ask box, and Group blocks get a Keywords field.</li><!-- /wp:list-item --></ul>
-<!-- /wp:list -->
 
 <?php
 echo $code_crafted_head( '07', 'fields', 'Fields and the Field list block', 'Tutorial and workshop details come from Learning Resources fields. The theme displays them; it never stores content itself.' );

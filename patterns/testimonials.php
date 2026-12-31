@@ -4,7 +4,7 @@
  * Slug: code-crafted/testimonials
  * Categories: code-crafted-community
  * Keywords: quotes, reviews, social proof
- * Description: Three quote cards with labelled placeholders. Only publish real quotes from learners who agreed to be named.
+ * Description: A one-page section with the anchor #stories. Three quote cards with labelled placeholders. Only publish real quotes from learners who agreed to be named.
  * Viewport Width: 1280
  */
 ?>

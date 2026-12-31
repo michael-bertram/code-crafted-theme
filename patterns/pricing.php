@@ -4,7 +4,7 @@
  * Slug: code-crafted/pricing
  * Categories: code-crafted-conversion
  * Keywords: plans, pricing, subscription
- * Description: Three plan cards with labelled placeholders. The theme does not take payments: link the buttons to your own checkout or contact page.
+ * Description: A one-page section with the anchor #pricing. Three plan cards with labelled placeholders. The theme does not take payments: link the buttons to your own checkout or contact page.
  * Viewport Width: 1280
  */
 ?>

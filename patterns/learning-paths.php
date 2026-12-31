@@ -4,7 +4,7 @@
  * Slug: code-crafted/learning-paths
  * Categories: code-crafted-learning
  * Keywords: courses, paths, modules
- * Description: Three path cards with labelled placeholders. Each learning path is a Module in Learning Resources; link each card to its Module page.
+ * Description: A one-page section with the anchor #paths. Three path cards with labelled placeholders. Each learning path is a Module in Learning Resources; link each card to its Module page.
  * Viewport Width: 1280
  */
 ?>

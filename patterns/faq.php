@@ -4,7 +4,7 @@
  * Slug: code-crafted/faq
  * Categories: code-crafted-conversion
  * Keywords: questions, help, accordion
- * Description: Questions that open and close (Details blocks). The answers explain what to write; replace them with your own, and delete questions that do not apply.
+ * Description: A one-page section with the anchor #faq. Questions that open and close (Details blocks). The answers explain what to write; replace them with your own, and delete questions that do not apply.
  * Viewport Width: 1280
  */
 ?>

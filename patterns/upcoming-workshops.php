@@ -4,7 +4,7 @@
  * Slug: code-crafted/upcoming-workshops
  * Categories: code-crafted-learning
  * Keywords: workshops, events, schedule
- * Description: Lists the next three workshops from the Learning Resources plugin.
+ * Description: A one-page section with the anchor #workshops. Lists the next three workshops from the Learning Resources plugin.
  * Viewport Width: 1280
  */
 ?>

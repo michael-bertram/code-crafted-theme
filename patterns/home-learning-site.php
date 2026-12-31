@@ -4,7 +4,7 @@
  * Slug: code-crafted/home-learning-site
  * Categories: code-crafted-landing
  * Keywords: home, landing, hero, tour, tutorials, workshops, insights
- * Description: The default front page. A dark hero, then numbered sections that show each feature (tutorials, workshops, insights, AI readiness, customising) with a short "How this works" note. Replace the text with your own.
+ * Description: The default front page and an example of a one-page site: a dark hero, then anchored sections (how one-page works, tutorials, workshops, insights, AI, customising), each with a short "How this works" note. Replace the text with your own.
  * Viewport Width: 1360
  */
 
@@ -33,19 +33,19 @@ $code_crafted_card = static function ( $label, $title, $text ) {
 <section id="home" class="wp-block-group alignfull cc-hero cc-dark"><!-- wp:columns {"align":"wide"} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"56%"} -->
 <div class="wp-block-column" style="flex-basis:56%"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->
-<p class="is-style-eyebrow">A block theme for learning sites</p>
+<p class="is-style-eyebrow">A one-page block theme for learning sites</p>
 <!-- /wp:paragraph --><!-- wp:heading {"level":1,"className":"has-stop","fontSize":"huge"} -->
 <h1 class="wp-block-heading has-stop has-huge-font-size">Build a learning site that people finish</h1>
 <!-- /wp:heading --><!-- wp:paragraph {"className":"cc-lede","textColor":"muted","fontSize":"large"} -->
-<p class="cc-lede has-muted-color has-text-color has-large-font-size">Code Crafted gives you tutorials, workshops and insights with a clear, technical look. This page doubles as a tour: each section shows a feature and how to change it.</p>
+<p class="cc-lede has-muted-color has-text-color has-large-font-size">Code Crafted puts your learning site on one page: tutorials, workshops and insights as sections, each a click or a question away. This page is the example, and doubles as a tour of the theme.</p>
 <!-- /wp:paragraph --><!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#tutorials">Start the tour</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#one-page">Start the tour</a></div>
 <!-- /wp:button --><!-- wp:button {"className":"is-style-outline"} -->
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#customise">Make it yours</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --><!-- wp:paragraph {"className":"cc-hero-meta"} -->
-<p class="cc-hero-meta"><span>Block theme</span><span>Works without plugins</span><span>Ready for AI agents</span></p>
+<p class="cc-hero-meta"><span>One page by design</span><span>Ask and jump to any section</span><span>Ready for AI agents</span></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --><!-- wp:column {"width":"44%"} -->
 <div class="wp-block-column" style="flex-basis:44%"><!-- wp:html -->
@@ -54,10 +54,32 @@ $code_crafted_card = static function ( $label, $title, $text ) {
 <!-- /wp:column --></div>
 <!-- /wp:columns --></section>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"section","align":"full","anchor":"tutorials","className":"cc-section cc-section--tutorials","layout":{"type":"constrained"}} -->
+<!-- wp:group {"tagName":"section","align":"full","anchor":"one-page","className":"cc-section cc-section--one-page","layout":{"type":"constrained"},"pjaKeywords":"one page, single page, sections, anchors, jump, ask box, navigation, how it works"} -->
+<section id="one-page" class="wp-block-group alignfull cc-section cc-section--one-page"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"cc-marker"} -->
+<p class="cc-marker"><span>01</span>One page</p>
+<!-- /wp:paragraph --><!-- wp:group {"className":"cc-section-head","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-section-head"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading -->
+<h2 class="wp-block-heading">One page, every section a jump away</h2>
+<!-- /wp:heading --><!-- wp:paragraph {"textColor":"muted"} -->
+<p class="has-muted-color has-text-color">Code Crafted is built for one-page sites. Each section has its own anchor, the menu links straight to it, and with Page Jump Assistant visitors can ask a question and glide to the section that answers it.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --><?php echo $code_crafted_note( array( 'Powered by' => 'Page Jump Assistant, recommended for one-page sites: the ask box in the header and smooth jumps between sections.', 'Without it' => 'menu links still jump to each section with the browser\'s normal scroll, and the ask box is not shown.', 'Try it' => 'type a question such as "how do I change the colours?" in the ask box at the top of this page.' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><!-- wp:group {"className":"cc-feature-grid","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-feature-grid"><?php
+echo $code_crafted_card( 'Step 1', 'Stack sections', 'Build the page from Code Crafted patterns. Each one is a section with its own anchor, such as #workshops or #faq.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo $code_crafted_card( 'Step 2', 'Link the menu', 'Point header links at the anchors, such as /#tutorials. On this page they jump; from any other page they come back here.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo $code_crafted_card( 'Step 3', 'Ask and jump', 'With Page Jump Assistant, the ask box takes visitors to the right section. Add a few Page Jump keywords to each section to help it choose.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo $code_crafted_card( 'Going deeper', 'Full pages when needed', 'Sections give the overview. A single tutorial, workshop or insight opens on its own page, with a layout made for it.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+?></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","align":"full","anchor":"tutorials","className":"cc-section cc-section--tutorials","layout":{"type":"constrained","pjaKeywords":"tutorials, lessons, learning path, modules, courses"} -->
 <section id="tutorials" class="wp-block-group alignfull cc-section cc-section--tutorials"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"cc-marker"} -->
-<p class="cc-marker"><span>01</span>Tutorials</p>
+<p class="cc-marker"><span>02</span>Tutorials</p>
 <!-- /wp:paragraph --><!-- wp:group {"className":"cc-section-head","layout":{"type":"default"}} -->
 <div class="wp-block-group cc-section-head"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading -->
@@ -78,10 +100,10 @@ $code_crafted_card = static function ( $label, $title, $text ) {
 <!-- /wp:query --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"section","align":"full","anchor":"workshops","className":"cc-section cc-section--workshops cc-dark","layout":{"type":"constrained"}} -->
+<!-- wp:group {"tagName":"section","align":"full","anchor":"workshops","className":"cc-section cc-section--workshops cc-dark","layout":{"type":"constrained","pjaKeywords":"workshops, live sessions, events, register, booking, seats"} -->
 <section id="workshops" class="wp-block-group alignfull cc-section cc-section--workshops cc-dark"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"cc-marker"} -->
-<p class="cc-marker"><span>02</span>Workshops</p>
+<p class="cc-marker"><span>03</span>Workshops</p>
 <!-- /wp:paragraph --><!-- wp:group {"className":"cc-section-head","layout":{"type":"default"}} -->
 <div class="wp-block-group cc-section-head"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading -->
@@ -102,10 +124,10 @@ $code_crafted_card = static function ( $label, $title, $text ) {
 <!-- /wp:query --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"section","align":"full","anchor":"insights","className":"cc-section cc-section--insights","layout":{"type":"constrained"}} -->
+<!-- wp:group {"tagName":"section","align":"full","anchor":"insights","className":"cc-section cc-section--insights","layout":{"type":"constrained","pjaKeywords":"insights, articles, blog, posts, news"} -->
 <section id="insights" class="wp-block-group alignfull cc-section cc-section--insights"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"cc-marker"} -->
-<p class="cc-marker"><span>03</span>Insights</p>
+<p class="cc-marker"><span>04</span>Insights</p>
 <!-- /wp:paragraph --><!-- wp:group {"className":"cc-section-head","layout":{"type":"default"}} -->
 <div class="wp-block-group cc-section-head"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading -->
@@ -124,10 +146,10 @@ $code_crafted_card = static function ( $label, $title, $text ) {
 <!-- /wp:query --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"section","align":"full","anchor":"ai","className":"cc-section cc-section--ai cc-dark","layout":{"type":"constrained"}} -->
+<!-- wp:group {"tagName":"section","align":"full","anchor":"ai","className":"cc-section cc-section--ai cc-dark","layout":{"type":"constrained","pjaKeywords":"AI, agents, llms.txt, structured data, MCP, code assistant, connector"} -->
 <section id="ai" class="wp-block-group alignfull cc-section cc-section--ai cc-dark"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"cc-marker"} -->
-<p class="cc-marker"><span>04</span>AI and agents</p>
+<p class="cc-marker"><span>05</span>AI and agents</p>
 <!-- /wp:paragraph --><!-- wp:group {"className":"cc-section-head","layout":{"type":"default"}} -->
 <div class="wp-block-group cc-section-head"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading -->
@@ -142,16 +164,16 @@ echo $code_crafted_card( 'Learning Resources', 'Structured data', 'Tutorials, wo
 echo $code_crafted_card( 'Learning Resources', 'llms.txt and abilities', 'An optional llms.txt index, and read-only abilities that AI agents can call through the WordPress Abilities API, and over MCP when an MCP adapter is installed.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 echo $code_crafted_card( 'Theme', 'AGENTS.md', 'The theme ships instructions for AI coding agents, so tools that edit it follow the same rules a developer would.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 echo $code_crafted_card( 'Intelligent Code Assistant', 'Help inside code examples', 'Readers can ask for an explanation of a code block or a single line, and Reader Insights show you where they struggle.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-echo $code_crafted_card( 'Page Jump Assistant', 'Ask and jump', 'An ask box on long pages that takes visitors to the right section, with a smooth scroll.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo $code_crafted_card( 'Page Jump Assistant', 'Ask the page', 'The ask box uses AI to pick the section that answers a visitor\'s question, as described in section 01.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 echo $code_crafted_card( 'AI connector', 'Your AI provider', 'The AI features use the WordPress AI Client, so they work with WP Engine AI or another connector. Without one, Page Jump Assistant falls back to keyword matching.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 ?></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"section","align":"full","anchor":"customise","className":"cc-section cc-section--customise","layout":{"type":"constrained"}} -->
+<!-- wp:group {"tagName":"section","align":"full","anchor":"customise","className":"cc-section cc-section--customise","layout":{"type":"constrained","pjaKeywords":"customise, styles, colours, fonts, dark mode, patterns, templates"} -->
 <section id="customise" class="wp-block-group alignfull cc-section cc-section--customise"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"cc-marker"} -->
-<p class="cc-marker"><span>05</span>Make it yours</p>
+<p class="cc-marker"><span>06</span>Make it yours</p>
 <!-- /wp:paragraph --><!-- wp:group {"className":"cc-section-head","layout":{"type":"default"}} -->
 <div class="wp-block-group cc-section-head"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading -->
@@ -166,7 +188,7 @@ echo $code_crafted_card( 'Styles', 'Light or dark', 'Appearance > Editor > Style
 echo $code_crafted_card( 'Patterns', 'Ready-made sections', 'Every section is a pattern under the Code Crafted categories in the block inserter: hero, learning paths, workshops, team, pricing, testimonials, FAQ and newsletter.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 echo $code_crafted_card( 'Templates', 'A layout for each kind of page', 'Tutorials, workshops, insights, archives, search and 404 each have their own template in Appearance > Editor > Templates.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 echo $code_crafted_card( 'Dark sections', 'Contrast where you want it', 'Add the class cc-dark to any group (Block settings > Advanced > Additional CSS classes) to give it the dark, code-grid treatment.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-echo $code_crafted_card( 'Navigation', 'Links that jump', 'The header links point to sections of this page, such as /#tutorials. Each section has an anchor, so keep one of each per page.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo $code_crafted_card( 'Sections', 'Add your own', 'Select a Group, set its HTML anchor in Block settings > Advanced, and add a link to it in the header menu. Keep each anchor once per page.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 echo $code_crafted_card( 'Type and colour', 'Bundled fonts', 'Space Grotesk, Inter and JetBrains Mono ship with the theme, so pages make no requests to font services. Change them in Styles.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 ?></div>
 <!-- /wp:group --><!-- wp:pattern {"slug":"code-crafted/guide-link"} /--></div>

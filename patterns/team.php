@@ -4,7 +4,7 @@
  * Slug: code-crafted/team
  * Categories: code-crafted-community
  * Keywords: people, instructors, about
- * Description: Four people cards with labelled placeholders. Add real people, with their permission, and a photo with an Image block above each name.
+ * Description: A one-page section with the anchor #team. Four people cards with labelled placeholders. Add real people, with their permission, and a photo with an Image block above each name.
  * Viewport Width: 1280
  */
 ?>

@@ -3,6 +3,7 @@
 Guidance for coding agents working on this repository.
 
 ## Rules
+- The theme is one-page first: sections are patterns with a unique HTML anchor, inside `main` as `<section id>` so Page Jump Assistant can index them. Keep anchors unique per page and add `pjaKeywords` to new home sections.
 - Presentation only. Content types, fields, JSON-LD and AI abilities belong in the Learning Resources plugin. Do not add post types or schema output here.
 - No build step. Templates, parts and patterns are hand-editable HTML and PHP files.
 - Design tokens live in `theme.json`. Do not hard-code colours or font sizes in templates; use palette slugs (`base`, `surface`, `deep`, `border`, `border-strong`, `contrast`, `muted`, `body`, `link`, `primary`, `on-primary`, `amber`). `styles/dark.json` overrides the same slugs.
