@@ -1,0 +1,167 @@
+<?php
+/**
+ * Title: Theme guide
+ * Slug: code-crafted/theme-guide
+ * Categories: code-crafted-guide
+ * Keywords: guide, documentation, help, reference, features
+ * Post Types: page
+ * Block Types: core/post-content
+ * Description: A complete reference to the theme for site owners: companion plugins, templates, patterns, styles, helper classes and AI features. Add it to a page called Theme guide; the footer then links to it.
+ * Viewport Width: 1200
+ */
+
+/**
+ * Build a table block from a header row and body rows.
+ *
+ * @param string[]   $head Header cells.
+ * @param string[][] $rows Body rows. Cells are plain text; `code` spans are allowed.
+ */
+$code_crafted_table = static function ( $head, $rows ) {
+	$cell = static function ( $text ) {
+		return wp_kses( $text, array( 'code' => array() ) );
+	};
+	$html = '<thead><tr>';
+	foreach ( $head as $h ) {
+		$html .= '<th>' . esc_html( $h ) . '</th>';
+	}
+	$html .= '</tr></thead><tbody>';
+	foreach ( $rows as $row ) {
+		$html .= '<tr>';
+		foreach ( $row as $c ) {
+			$html .= '<td>' . $cell( $c ) . '</td>';
+		}
+		$html .= '</tr>';
+	}
+	$html .= '</tbody>';
+	return '<!-- wp:table {"className":"cc-guide-table"} --><figure class="wp-block-table cc-guide-table"><table>' . $html . '</table></figure><!-- /wp:table -->';
+};
+
+/**
+ * A numbered guide section opening: marker, h2 with anchor, lede.
+ */
+$code_crafted_head = static function ( $num, $id, $title, $lede ) {
+	return '<!-- wp:paragraph {"className":"cc-marker"} --><p class="cc-marker"><span>' . esc_html( $num ) . '</span>' . esc_html( $title ) . '</p><!-- /wp:paragraph --><!-- wp:heading {"anchor":"' . esc_attr( $id ) . '"} --><h2 class="wp-block-heading" id="' . esc_attr( $id ) . '">' . esc_html( $title ) . '</h2><!-- /wp:heading --><!-- wp:paragraph {"textColor":"muted"} --><p class="has-muted-color has-text-color">' . esc_html( $lede ) . '</p><!-- /wp:paragraph -->';
+};
+
+// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- helpers escape their input.
+?>
+<!-- wp:group {"className":"cc-guide","layout":{"type":"constrained","contentSize":"880px"}} -->
+<div class="wp-block-group cc-guide"><!-- wp:paragraph {"className":"cc-lede","fontSize":"large"} -->
+<p class="cc-lede has-large-font-size">Everything the Code Crafted theme does, what each companion plugin adds, and where to change things. Keep this page as a reference, or delete it once your site is set up.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"cc-guide-toc","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-guide-toc"><!-- wp:paragraph {"className":"cc-note__title"} -->
+<p class="cc-note__title">On this page</p>
+<!-- /wp:paragraph --><!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item --><li><a href="#getting-started">Getting started</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#plugins">Companion plugins</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#templates">Templates and parts</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#patterns">Patterns</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#styles">Styles, colours and fonts</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#navigation">Navigation and anchors</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#fields">Fields and the Field list block</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#ai">AI and agents</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#accessibility">Accessibility and privacy</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#credits">Credits</a></li><!-- /wp:list-item --></ol>
+<!-- /wp:list --></div>
+<!-- /wp:group -->
+
+<?php echo $code_crafted_head( '01', 'getting-started', 'Getting started', 'Code Crafted is a block theme. Everything you see is made of blocks that you edit in Appearance > Editor, with no code and no build step.' ); ?>
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item --><li>Activate the theme. It works on its own as a blog theme: posts appear as Insights.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Install Learning Resources if you want tutorials and workshops. Links and sections for them stay hidden until it is active.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Edit the front page in Appearance > Editor > Templates > Front page. It is built from the Home: learning site tour pattern, which explains each section as you go.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Set your colours and fonts in Appearance > Editor > Styles, and your menus in the Header and Footer template parts.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Replace the example text. Patterns use labelled placeholders, never invented names, quotes or prices.</li><!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<?php
+echo $code_crafted_head( '02', 'plugins', 'Companion plugins', 'All of these are optional. The theme checks for each one and shows nothing broken when it is missing.' );
+echo $code_crafted_table(
+	array( 'Plugin', 'What it adds', 'Without it' ),
+	array(
+		array( 'Learning Resources (recommended)', 'Tutorial and Workshop post types, Modules (learning paths), Levels and Topics, lesson fields, workshop registration with a waitlist, Learning reports, structured data, an optional llms.txt and read-only abilities for AI agents.', 'The theme works as a blog. Tutorial and workshop links, buttons and the home Workshops section are hidden, and the home Tutorials section explains how to add them.' ),
+		array( 'Intelligent Code Assistant (optional)', 'AI help inside code examples: explain the code, explain a line, knowledge checks and suggested questions, plus Reader Insights on where readers get stuck.', 'Code blocks are ordinary code blocks.' ),
+		array( 'Page Jump Assistant (optional)', 'Smoother jumps to sections on the same page, and an Ask box block that takes visitors to the section that answers their question. For navigation only.', 'Anchor links still jump to their sections with the browser\'s normal scroll.' ),
+		array( 'An AI connector (optional)', 'The AI features above use the WordPress AI Client. Connect a provider once under Settings > Connectors, for example the WP Engine AI Connector.', 'Intelligent Code Assistant\'s AI features need a connector. Page Jump Assistant falls back to keyword matching.' ),
+	)
+);
+echo $code_crafted_head( '03', 'templates', 'Templates and parts', 'Each kind of page has its own template. Edit them in Appearance > Editor > Templates.' );
+echo $code_crafted_table(
+	array( 'Template', 'Used for' ),
+	array(
+		array( 'Front page', 'The home page. Built from the Home: learning site tour pattern.' ),
+		array( 'Single Tutorial', 'One lesson: hero, what you need and will learn, steps, and next and previous lessons in the Module.' ),
+		array( 'Single Workshop', 'One live session: date and format, agenda, seats and the Register form.' ),
+		array( 'Single', 'One insight (post), with an editorial layout.' ),
+		array( 'Tutorial archive, Workshop archive', 'The /tutorials/ and /workshops/ listings. Upcoming workshops come first.' ),
+		array( 'Learning path (Module)', 'All lessons in one Module, in their set order.' ),
+		array( 'Blog home, Archive, Search, 404, Index', 'Post listings, categories and tags, search results, not found, and the fallback.' ),
+		array( 'Page, Wide page', 'Pages. Choose Wide page in the page settings for content that needs more room, such as this guide.' ),
+	)
+);
+echo $code_crafted_table(
+	array( 'Template part', 'What it holds' ),
+	array(
+		array( 'Header', 'Logo, main menu and search. It stays at the top as you scroll.' ),
+		array( 'Footer', 'Call to action, menus, a note for AI tools and the theme guide link.' ),
+		array( 'Call to action strip', 'A band with buttons, for the end of pages.' ),
+		array( 'Card parts', 'How tutorials, workshops, lessons and posts appear in lists. Change a card once and every list follows.' ),
+	)
+);
+echo $code_crafted_head( '04', 'patterns', 'Patterns', 'Ready-made sections in the block inserter under the Code Crafted categories. Insert one, then replace the placeholder text.' );
+echo $code_crafted_table(
+	array( 'Pattern', 'Category', 'Notes' ),
+	array(
+		array( 'Home: learning site tour', 'Landing', 'The default front page, with a "How this works" note in each section.' ),
+		array( 'Hero with call to action', 'Landing', 'A dark opening section with a heading and buttons.' ),
+		array( 'Learning paths grid', 'Learning', 'Cards that link to your Modules.' ),
+		array( 'Upcoming workshops and schedule', 'Learning', 'A live list of upcoming workshops. Needs Learning Resources.' ),
+		array( 'Team', 'Community', 'People cards for instructors or authors.' ),
+		array( 'Testimonials', 'Community', 'Quotes from real learners. Only publish quotes you have permission to use.' ),
+		array( 'Pricing tiers', 'Conversion', 'Three plans. Add your own names, prices and features.' ),
+		array( 'FAQ', 'Conversion', 'Questions that open and close, ready for your own answers.' ),
+		array( 'Newsletter signup', 'Conversion', 'A signup band. Connect it to your email service.' ),
+		array( 'Theme guide', 'Guide', 'This page.' ),
+	)
+);
+echo $code_crafted_head( '05', 'styles', 'Styles, colours and fonts', 'Design settings live in theme.json, so the Styles panel controls them all.' );
+echo $code_crafted_table(
+	array( 'Setting', 'Details' ),
+	array(
+		array( 'Style variations', 'Light (default) and Dark. Switch in Appearance > Editor > Styles.' ),
+		array( 'Colours', 'Base, Surface, Deep, Border, Contrast, Muted, Body, Link, Primary and Workshop. Change one and the whole site follows.' ),
+		array( 'Fonts', 'Space Grotesk for headings, Inter for text, JetBrains Mono for code and labels, and Saved By Zero as an accent. All are bundled with the theme.' ),
+		array( 'Block styles', 'Group: Card, Callout, Section band. Paragraph: Eyebrow, Chip, Chip (workshop), Monospace, Handwritten note. Post terms: Chips.' ),
+	)
+);
+echo $code_crafted_table(
+	array( 'Helper class', 'Effect' ),
+	array(
+		array( '<code>cc-dark</code>', 'Gives a group the dark palette and code-grid background, as on the home hero and Workshops band.' ),
+		array( '<code>has-stop</code>', 'Adds the coloured full stop after a heading.' ),
+		array( '<code>cc-marker</code>', 'A numbered section label. Put the number in its own span, as in the home page sections.' ),
+		array( '<code>cc-note</code>', 'A "How this works" box, like the ones on the home page.' ),
+		array( '<code>cc-card-grid</code>', 'Even card grid for query loops.' ),
+	)
+);
+?>
+<!-- wp:paragraph {"className":"cc-empty"} -->
+<p class="cc-empty">Add a class in Block settings &gt; Advanced &gt; Additional CSS class(es).</p>
+<!-- /wp:paragraph -->
+
+<?php echo $code_crafted_head( '06', 'navigation', 'Navigation and anchors', 'Long pages are split into sections with anchors, so links can go straight to them.' ); ?>
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item --><li>The header menu links to sections of the home page, such as <code>/#tutorials</code>. On the home page itself these become same-page jumps.</li><!-- /wp:list-item --><!-- wp:list-item --><li>To add your own, select a Group, open Block settings &gt; Advanced and fill in HTML anchor. Then link to <code>#your-anchor</code>.</li><!-- /wp:list-item --><!-- wp:list-item --><li>The theme leaves room under the sticky header, so a section heading is never hidden when you jump to it.</li><!-- /wp:list-item --><!-- wp:list-item --><li>With Page Jump Assistant, sections inside main with an anchor are indexed for its Ask box, and Group blocks get a Keywords field.</li><!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<?php
+echo $code_crafted_head( '07', 'fields', 'Fields and the Field list block', 'Tutorial and workshop details come from Learning Resources fields. The theme displays them; it never stores content itself.' );
+?>
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item --><li><strong>Field list block.</strong> Shows a list field from the current post, such as key takeaways, prerequisites, outcomes, workshop sessions or materials. Choose the field in the block settings.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>Learning field (formatted).</strong> A block bindings source that formats single fields for display, such as dates, durations and levels. The single templates use it in paragraphs and headings.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Only fields that start with <code>tutorial_</code>, <code>workshop_</code> or <code>learning_resource_</code> can be shown, and only for published posts without a password.</li><!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<?php echo $code_crafted_head( '08', 'ai', 'AI and agents', 'The site is readable by people, search engines and AI tools. All of it is optional.' ); ?>
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item --><li><strong>Structured data.</strong> Learning Resources adds schema.org data to tutorials, workshops and posts.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>llms.txt.</strong> Learning Resources can publish <code>/llms.txt</code>, a plain list of your key pages for AI tools. Turn it on in its settings.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>Abilities.</strong> Learning Resources registers read-only abilities with the WordPress Abilities API. With an MCP adapter, AI agents can call them over MCP.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>AGENTS.md.</strong> The theme folder includes instructions for AI coding agents, so tools that edit the theme follow its rules.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>Help for readers.</strong> Intelligent Code Assistant and Page Jump Assistant use the WordPress AI Client and whichever provider you connect.</li><!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<?php echo $code_crafted_head( '09', 'accessibility', 'Accessibility and privacy', 'Built to be calm, readable and private by default.' ); ?>
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item --><li>Animations and smooth scrolling are turned off for visitors who ask their device to reduce motion.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Fonts are served from your own site, so pages make no requests to font services.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Labels are written as plain text rather than colour alone, and headings follow a clear order.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Learning Resources adds its own text to the privacy policy guide and supports personal data export and erasure for registrations.</li><!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<?php echo $code_crafted_head( '10', 'credits', 'Credits', 'Code Crafted is licensed under the GPL.' ); ?>
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item --><li>Space Grotesk, Inter and JetBrains Mono are used under the SIL Open Font License. The licence files are in the theme's assets/fonts folder.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Saved By Zero is in the public domain (CC0).</li><!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group -->

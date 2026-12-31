@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CODE_CRAFTED_VERSION', '0.1.12' );
+define( 'CODE_CRAFTED_VERSION', '0.1.13' );
 
 require_once get_template_directory() . '/inc/block-styles.php';
 require_once get_template_directory() . '/inc/fields.php';
@@ -29,6 +29,7 @@ function code_crafted_pattern_categories() {
 		'code-crafted-learning'   => __( 'Code Crafted: Learning', 'code-crafted' ),
 		'code-crafted-community'  => __( 'Code Crafted: Community', 'code-crafted' ),
 		'code-crafted-conversion' => __( 'Code Crafted: Conversion', 'code-crafted' ),
+		'code-crafted-guide'      => __( 'Code Crafted: Guide', 'code-crafted' ),
 	);
 	foreach ( $categories as $slug => $label ) {
 		register_block_pattern_category( $slug, array( 'label' => $label ) );

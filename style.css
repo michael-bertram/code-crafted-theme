@@ -3,7 +3,7 @@ Theme Name: Code Crafted
 Theme URI: https://github.com/michael-bertram/code-crafted
 Author: Michael Bertram
 Description: A technical block theme for learning platforms, with light pages and dark, code-patterned heroes: tutorials, workshops, learning paths and insights, plus a one-page home with anchor navigation. Designed to pair with the Learning Resources plugin, and ready for AI readers through semantic markup and structured data.
-Version: 0.1.12
+Version: 0.1.13
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 7.4
@@ -801,3 +801,41 @@ body.single-tutorial .cc-lesson-hero.cc-dark, body.single-workshop .cc-lesson-he
 .cc-register .lr-register__message.is-error { border-color: rgba(255, 107, 139, .55); background: rgba(255, 107, 139, .08); }
 .cc-register .lr-register__link { width: 100%; background: #7B61FF; color: #fff; border-radius: 10px; }
 .cc-register .lr-register__closed { color: var(--wp--preset--color--muted); }
+
+/* ---------- Iteration 11: self-documenting theme (tour notes, feature grid, guide) ---------- */
+
+/* "How this works" note: what powers a section and where to change it. */
+.cc-note { margin: 0 0 var(--wp--preset--spacing--40); padding: 1rem 1.25rem; border: 1px dashed var(--wp--preset--color--border-strong); border-left: 3px solid var(--wp--preset--color--primary); border-radius: var(--wp--custom--radius--md, 10px); background: color-mix(in srgb, var(--wp--preset--color--surface) 70%, transparent); max-width: 52rem; }
+.cc-note > * { margin: 0; }
+.cc-note__title, .cc-guide-toc .cc-note__title { font-family: var(--wp--preset--font-family--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--wp--preset--color--link); margin-bottom: .5rem !important; }
+.cc-note__list { list-style: none; padding: 0; display: grid; gap: .35rem; font-size: var(--wp--preset--font-size--small); color: var(--wp--preset--color--body); }
+.cc-note__list strong { display: inline-block; min-width: 6.5rem; font-family: var(--wp--preset--font-family--mono); font-size: .75rem; font-weight: 500; color: var(--wp--preset--color--contrast); }
+@media (max-width: 600px) { .cc-note__list strong { display: block; min-width: 0; } }
+
+/* Empty states and small explanatory lines. */
+.cc-empty { padding: 1rem 1.25rem; border: 1px dashed var(--wp--preset--color--border-strong); border-radius: var(--wp--custom--radius--md, 10px); color: var(--wp--preset--color--muted); font-size: var(--wp--preset--font-size--small); }
+.cc-guide-link { margin-top: var(--wp--preset--spacing--40); }
+
+/* Feature cards (sections 04 and 05 of the home tour). */
+.cc-feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.cc-feature-grid > * { margin: 0 !important; }
+.cc-feature { background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--border-strong); border-radius: var(--wp--custom--radius--lg, 14px); padding: 1.25rem 1.35rem; display: flex; flex-direction: column; gap: .45rem; }
+.cc-feature > * { margin: 0 !important; }
+.cc-feature h3 { font-size: var(--wp--preset--font-size--medium); }
+.cc-feature p:last-child { font-size: var(--wp--preset--font-size--small); color: var(--wp--preset--color--muted); }
+.cc-feature__label { font-family: var(--wp--preset--font-family--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--wp--preset--color--link); }
+.cc-section--ai .cc-marker { color: var(--wp--preset--color--primary); }
+
+/* Theme guide page. */
+.cc-guide > .cc-marker { margin-top: var(--wp--preset--spacing--60); }
+.cc-guide h2 { scroll-margin-top: 6rem; margin-top: .25rem; }
+.cc-guide-toc { padding: 1.25rem 1.5rem; border: 1px solid var(--wp--preset--color--border-strong); border-radius: var(--wp--custom--radius--lg, 14px); background: var(--wp--preset--color--surface); }
+.cc-guide-toc ol { margin: 0; columns: 2 14rem; column-gap: 2rem; font-size: var(--wp--preset--font-size--small); }
+.cc-guide-toc a { text-decoration: none; }
+.cc-guide-table { margin-block: 1.25rem; overflow-x: auto; }
+.cc-guide-table table { border-collapse: collapse; width: 100%; font-size: var(--wp--preset--font-size--small); background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--border-strong); border-radius: var(--wp--custom--radius--md, 10px); overflow: hidden; }
+.cc-guide-table th, .cc-guide-table td { text-align: left; vertical-align: top; padding: .7rem .9rem; border: 0; border-bottom: 1px solid var(--wp--preset--color--border); }
+.cc-guide-table th { font-family: var(--wp--preset--font-family--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--wp--preset--color--muted); background: var(--wp--preset--color--deep); }
+.cc-guide-table td:first-child { font-weight: 600; color: var(--wp--preset--color--contrast); min-width: 10rem; }
+.cc-guide-table tr:last-child td { border-bottom: 0; }
+.cc-guide code, .cc-guide-table code { font-family: var(--wp--preset--font-family--mono); font-size: .85em; padding: .05rem .35rem; border-radius: 4px; background: var(--wp--preset--color--deep); }
