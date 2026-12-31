@@ -3,7 +3,7 @@ Theme Name: Code Crafted
 Theme URI: https://github.com/michael-bertram/code-crafted
 Author: Michael Bertram
 Description: A one-page block theme for learning sites, with light pages and dark, code-patterned heroes. Tutorials, workshops, learning paths and insights sit as anchored sections on one page, with full pages for detail. Pairs with Page Jump Assistant for an ask box and smooth jumps between sections, and with Learning Resources for tutorials and workshops. Designed to pair with the Learning Resources plugin, and ready for AI readers through semantic markup and structured data.
-Version: 0.1.14
+Version: 0.1.15
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 7.4
@@ -839,3 +839,17 @@ body.single-tutorial .cc-lesson-hero.cc-dark, body.single-workshop .cc-lesson-he
 .cc-guide-table td:first-child { font-weight: 600; color: var(--wp--preset--color--contrast); min-width: 10rem; }
 .cc-guide-table tr:last-child td { border-bottom: 0; }
 .cc-guide code, .cc-guide-table code { font-family: var(--wp--preset--font-family--mono); font-size: .85em; padding: .05rem .35rem; border-radius: 4px; background: var(--wp--preset--color--deep); }
+
+/* ---------- Iteration 12: header ask box never overlaps the menu ---------- */
+@media (min-width: 782px) {
+	/* Side columns can shrink below their content, so the ask box gives way instead of sliding under the menu. */
+	.site-header:not(.cc-lesson-bar) .cc-header-row { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+	.site-header:not(.cc-lesson-bar) .cc-header-row > .cc-header-tools { width: 100%; justify-content: flex-end; }
+	.site-header:not(.cc-lesson-bar) .cc-header-tools .pja-ask { flex: 0 1 20rem; width: auto; min-width: 0; }
+	.site-header:not(.cc-lesson-bar) .pja-input { width: 100%; min-width: 0; text-overflow: ellipsis; }
+}
+@media (min-width: 782px) and (max-width: 1180px) {
+	.site-header .pja-ask[data-hint]::after { display: none; }
+	.site-header:not(.cc-lesson-bar) .pja-input { padding-right: 3.6rem; }
+	.cc-main-nav .wp-block-navigation__container { gap: 1.25rem; }
+}
