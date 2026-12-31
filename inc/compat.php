@@ -62,6 +62,17 @@ add_filter( 'render_block_core/navigation-link', 'code_crafted_filter_dead_links
 add_filter( 'render_block_core/button', 'code_crafted_filter_dead_links', 10, 2 );
 
 /**
+ * Drop "All ..." links (paragraphs with the cc-more class) that would lead nowhere.
+ */
+function code_crafted_filter_dead_more_links( $content, $block ) {
+	if ( empty( $block['attrs']['className'] ) || false === strpos( $block['attrs']['className'], 'cc-more' ) ) {
+		return $content;
+	}
+	return code_crafted_filter_dead_links( $content, $block );
+}
+add_filter( 'render_block_core/paragraph', 'code_crafted_filter_dead_more_links', 10, 2 );
+
+/**
  * Hide the front-page workshops section when workshops do not exist.
  */
 function code_crafted_filter_workshops_section( $content, $block ) {

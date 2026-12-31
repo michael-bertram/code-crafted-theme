@@ -4,7 +4,7 @@
  * Slug: code-crafted/team
  * Categories: code-crafted-community
  * Keywords: people, instructors, about
- * Description: Four people cards. Add photos with Image blocks above each name.
+ * Description: A one-page section with the anchor #team. Four people cards with labelled placeholders. Add real people, with their permission, and a photo with an Image block above each name.
  * Viewport Width: 1280
  */
 ?>
@@ -20,33 +20,33 @@
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"layout":{"type":"default"},"style":{"spacing":{"blockGap":"0.75rem"}},"className":"is-style-card"} -->
 <div class="wp-block-group is-style-card"><!-- wp:paragraph {"fontSize":"large"} -->
-<p class="has-large-font-size">[Name]</p>
+<p class="has-large-font-size">Instructor name</p>
 <!-- /wp:paragraph --><!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
-<p class="has-muted-color has-text-color has-small-font-size">[Role]</p>
+<p class="has-muted-color has-text-color has-small-font-size">Role, and one line on what they teach</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"layout":{"type":"default"},"style":{"spacing":{"blockGap":"0.75rem"}},"className":"is-style-card"} -->
 <div class="wp-block-group is-style-card"><!-- wp:paragraph {"fontSize":"large"} -->
-<p class="has-large-font-size">[Name]</p>
+<p class="has-large-font-size">Instructor name</p>
 <!-- /wp:paragraph --><!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
-<p class="has-muted-color has-text-color has-small-font-size">[Role]</p>
+<p class="has-muted-color has-text-color has-small-font-size">Role, and one line on what they teach</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"layout":{"type":"default"},"style":{"spacing":{"blockGap":"0.75rem"}},"className":"is-style-card"} -->
 <div class="wp-block-group is-style-card"><!-- wp:paragraph {"fontSize":"large"} -->
-<p class="has-large-font-size">[Name]</p>
+<p class="has-large-font-size">Instructor name</p>
 <!-- /wp:paragraph --><!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
-<p class="has-muted-color has-text-color has-small-font-size">[Role]</p>
+<p class="has-muted-color has-text-color has-small-font-size">Role, and one line on what they teach</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"layout":{"type":"default"},"style":{"spacing":{"blockGap":"0.75rem"}},"className":"is-style-card"} -->
 <div class="wp-block-group is-style-card"><!-- wp:paragraph {"fontSize":"large"} -->
-<p class="has-large-font-size">[Name]</p>
+<p class="has-large-font-size">Instructor name</p>
 <!-- /wp:paragraph --><!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
-<p class="has-muted-color has-text-color has-small-font-size">[Role]</p>
+<p class="has-muted-color has-text-color has-small-font-size">Role, and one line on what they teach</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --></div>

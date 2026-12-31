@@ -4,7 +4,7 @@
  * Slug: code-crafted/learning-paths
  * Categories: code-crafted-learning
  * Keywords: courses, paths, modules
- * Description: Three path cards. Edit the text or replace with links to your Learning Path pages.
+ * Description: A one-page section with the anchor #paths. Three path cards with labelled placeholders. Each learning path is a Module in Learning Resources; link each card to its Module page.
  * Viewport Width: 1280
  */
 ?>
@@ -16,7 +16,7 @@
 <!-- /wp:paragraph --><!-- wp:heading -->
 <h2 class="wp-block-heading">Follow a path, not a pile of links</h2>
 <!-- /wp:heading --><!-- wp:paragraph {"textColor":"muted","fontSize":"large"} -->
-<p class="has-muted-color has-text-color has-large-font-size">Each path is an ordered set of lessons with a live workshop at the end.</p>
+<p class="has-muted-color has-text-color has-large-font-size">Each path is a Module: an ordered set of tutorials that learners work through one after another.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --><!-- wp:columns -->
 <div class="wp-block-columns"><!-- wp:column -->
@@ -24,9 +24,9 @@
 <div class="wp-block-group is-style-card"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->
 <p class="is-style-eyebrow">Path 01</p>
 <!-- /wp:paragraph --><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Build a secure API</h3>
+<h3 class="wp-block-heading">Learning path name</h3>
 <!-- /wp:heading --><!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
-<p class="has-muted-color has-text-color has-small-font-size">Auth, validation and testing for production APIs.</p>
+<p class="has-muted-color has-text-color has-small-font-size">One line on what learners will build. Link this card to the Module page, for example /learning-module/your-path/.</p>
 <!-- /wp:paragraph --><!-- wp:paragraph {"fontSize":"small"} -->
 <p class="has-small-font-size"><a href="#">Start this path &rarr;</a></p>
 <!-- /wp:paragraph --></div>
@@ -36,9 +36,9 @@
 <div class="wp-block-group is-style-card"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->
 <p class="is-style-eyebrow">Path 02</p>
 <!-- /wp:paragraph --><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Ship a full-stack app</h3>
+<h3 class="wp-block-heading">Learning path name</h3>
 <!-- /wp:heading --><!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
-<p class="has-muted-color has-text-color has-small-font-size">From schema to deployment in six lessons.</p>
+<p class="has-muted-color has-text-color has-small-font-size">One line on what learners will build. Link this card to the Module page, for example /learning-module/your-path/.</p>
 <!-- /wp:paragraph --><!-- wp:paragraph {"fontSize":"small"} -->
 <p class="has-small-font-size"><a href="#">Start this path &rarr;</a></p>
 <!-- /wp:paragraph --></div>
@@ -48,9 +48,9 @@
 <div class="wp-block-group is-style-card"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->
 <p class="is-style-eyebrow">Path 03</p>
 <!-- /wp:paragraph --><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Debug like a pro</h3>
+<h3 class="wp-block-heading">Learning path name</h3>
 <!-- /wp:heading --><!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
-<p class="has-muted-color has-text-color has-small-font-size">Read stack traces, profile and fix with confidence.</p>
+<p class="has-muted-color has-text-color has-small-font-size">One line on what learners will build. Link this card to the Module page, for example /learning-module/your-path/.</p>
 <!-- /wp:paragraph --><!-- wp:paragraph {"fontSize":"small"} -->
 <p class="has-small-font-size"><a href="#">Start this path &rarr;</a></p>
 <!-- /wp:paragraph --></div>

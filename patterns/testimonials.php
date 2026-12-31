@@ -4,7 +4,7 @@
  * Slug: code-crafted/testimonials
  * Categories: code-crafted-community
  * Keywords: quotes, reviews, social proof
- * Description: Three quote cards. Replace the bracketed placeholders with real, attributable quotes.
+ * Description: A one-page section with the anchor #stories. Three quote cards with labelled placeholders. Only publish real quotes from learners who agreed to be named.
  * Viewport Width: 1280
  */
 ?>
@@ -20,25 +20,25 @@
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"layout":{"type":"default"},"style":{"spacing":{"blockGap":"0.75rem"}},"className":"is-style-card"} -->
 <div class="wp-block-group is-style-card"><!-- wp:paragraph -->
-<p>&ldquo;[Short testimonial about a tutorial or workshop.]&rdquo;</p>
+<p>Add a real quote from a learner about a tutorial, with their permission.</p>
 <!-- /wp:paragraph --><!-- wp:paragraph {"textColor":"muted","fontSize":"x-small"} -->
-<p class="has-muted-color has-text-color has-x-small-font-size">[Name], [Role]</p>
+<p class="has-muted-color has-text-color has-x-small-font-size">Learner name, and their role or course</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"layout":{"type":"default"},"style":{"spacing":{"blockGap":"0.75rem"}},"className":"is-style-card"} -->
 <div class="wp-block-group is-style-card"><!-- wp:paragraph -->
-<p>&ldquo;[Short testimonial about a learning path.]&rdquo;</p>
+<p>Add a real quote from a learner about a learning path, with their permission.</p>
 <!-- /wp:paragraph --><!-- wp:paragraph {"textColor":"muted","fontSize":"x-small"} -->
-<p class="has-muted-color has-text-color has-x-small-font-size">[Name], [Role]</p>
+<p class="has-muted-color has-text-color has-x-small-font-size">Learner name, and their role or course</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"layout":{"type":"default"},"style":{"spacing":{"blockGap":"0.75rem"}},"className":"is-style-card"} -->
 <div class="wp-block-group is-style-card"><!-- wp:paragraph -->
-<p>&ldquo;[Short testimonial about the live workshops.]&rdquo;</p>
+<p>Add a real quote from a learner about a workshop, with their permission.</p>
 <!-- /wp:paragraph --><!-- wp:paragraph {"textColor":"muted","fontSize":"x-small"} -->
-<p class="has-muted-color has-text-color has-x-small-font-size">[Name], [Role]</p>
+<p class="has-muted-color has-text-color has-x-small-font-size">Learner name, and their role or course</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --></div>

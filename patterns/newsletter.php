@@ -4,7 +4,7 @@
  * Slug: code-crafted/newsletter
  * Categories: code-crafted-conversion
  * Keywords: email, subscribe
- * Description: Heading and a slot for your email provider's form block.
+ * Description: A one-page section with the anchor #newsletter. Heading and a slot for your email provider's form block.
  * Viewport Width: 1280
  */
 ?>

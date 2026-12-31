@@ -4,6 +4,12 @@ A technical block theme for learning platforms: tutorials, workshops, learning p
 
 **Requires** WordPress 6.7+, PHP 7.4+. Pair it with the **Learning Resources** plugin (0.3.0+, `feature/theme-foundation` branch until merged) for content types and fields. Without the plugin the theme works as a normal blog theme: menu items and buttons that point at tutorials or workshops are hidden, the front page's workshops section is hidden, and admins who can manage plugins see one dismissible notice suggesting it.
 
+## The idea: one-page sites
+
+Code Crafted is built mainly for one-page sites. The home page is a stack of anchored sections (patterns), the menu links to them (`/#tutorials`), and visitors jump between sections instead of loading new pages. Single tutorials, workshops and insights open as full pages for detail.
+
+[Page Jump Assistant](https://github.com/michael-bertram/page-jump-assistant) completes this: an ask box in the header that takes visitors to the section answering their question, smooth jumps, and a Page Jump keywords field on Group blocks. Without it, anchor links still jump with normal browser scrolling and the ask box is not shown. The theme also works as a regular multi-page site.
+
 ## Division of labour
 
 | Concern | Lives in |
@@ -19,9 +25,11 @@ A technical block theme for learning platforms: tutorials, workshops, learning p
 
 **Parts**: `header` (sticky, search, CSS-only reading progress on tutorials), `footer`, `cta-strip`, and query cards `card-tutorial`, `card-workshop`, `card-post`, `card-lesson`.
 
-**Patterns** (categories "Code Crafted: …"): `home-learning-site` (the front page: anchors `home`, `tutorials`, `workshops`, `insights`, which the header links jump to), plus section patterns `hero-cta`, `learning-paths`, `upcoming-workshops`, `testimonials`, `team`, `pricing`, `faq`, `newsletter` for building other pages (anchors `home`, `paths`, `workshops`, `stories`, `team`, `pricing`, `faq`, `newsletter`). Use each anchored section once per page, or the ids will clash.
+**Patterns** (categories "Code Crafted: …"): `home-learning-site` (the front page and a guided tour of the theme: anchors `home`, `one-page`, `tutorials`, `workshops`, `insights`, `ai`, `customise`, each with Page Jump keywords; the header links jump to `home`, `tutorials`, `workshops` and `insights`; each section carries a "How this works" note), `theme-guide` (a full reference for site owners, offered when creating a page; on a page with the slug `theme-guide` it is linked from the footer and the home tour), plus section patterns `hero-cta`, `learning-paths`, `upcoming-workshops`, `testimonials`, `team`, `pricing`, `faq`, `newsletter` for building other pages (anchors `home`, `paths`, `workshops`, `stories`, `team`, `pricing`, `faq`, `newsletter`). Use each anchored section once per page, or the ids will clash.
 
-**Block styles**: Group (Card, Callout, Section band), Paragraph (Eyebrow, Chip, Chip workshop, Monospace), Post terms (Chips).
+**Block styles**: Group (Card, Callout, Section band), Paragraph (Eyebrow, Chip, Chip workshop, Monospace, Handwritten note), Post terms (Chips).
+
+**Self-documenting defaults**: patterns use labelled placeholders ("Instructor name", "Your price") and explanatory answers, never invented names, quotes, prices or claims. Empty states say how to add content. Without Learning Resources, tutorial and workshop links, buttons, "All …" links and the home Workshops section are hidden.
 
 ## Showing plugin fields
 
@@ -38,15 +46,16 @@ The separate **Code Crafted Sample Content** plugin imports clearly labelled sam
 
 ## Fonts
 
-Space Grotesk, Inter and JetBrains Mono are named in `theme.json` with system fallbacks. **No fonts are bundled and no third-party request is made by default.** To self-host, add the font files and `fontFace` entries. To use Google Fonts instead: `add_filter( 'code_crafted_google_fonts', '__return_true' );`.
+Space Grotesk, Inter and JetBrains Mono (SIL OFL) and Saved By Zero (CC0) are bundled in `assets/fonts` with `fontFace` entries in `theme.json`, so no third-party font request is made.
 
 ## Setup
 
 1. Activate the theme and the Learning Resources plugin.
 2. Settings → Reading: set your Insights page as the posts page (the nav assumes `/insights/`), and use the front page template for the home page (a static page or latest posts both work).
 3. Set the site logo (Site Editor → header). The header and footer are dark, so use the white-text logo.
-4. Replace the bracketed placeholders in the testimonials, team, pricing and FAQ patterns; add your newsletter form block.
-5. Check the navigation links in the header and footer match your permalinks.
+4. Replace the text of the home tour, and the labelled placeholders in the testimonials, team, pricing, learning paths and FAQ patterns; add your newsletter form block.
+5. Optional: add a page called Theme guide (slug `theme-guide`) and choose the Theme guide pattern. It is linked from the footer and the home tour.
+6. Check the navigation links in the header and footer match your permalinks.
 
 ## AI-ready conventions
 

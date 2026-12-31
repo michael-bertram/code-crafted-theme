@@ -4,7 +4,7 @@
  * Slug: code-crafted/hero-cta
  * Categories: code-crafted-landing
  * Keywords: hero, cta, landing
- * Description: Large headline, supporting text, two buttons and a code sample.
+ * Description: A one-page section with the anchor #home. Large headline, supporting text, two buttons and a code sample.
  * Viewport Width: 1280
  */
 ?>
