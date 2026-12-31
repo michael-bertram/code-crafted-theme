@@ -3,7 +3,7 @@ Theme Name: Code Crafted
 Theme URI: https://github.com/michael-bertram/code-crafted
 Author: Michael Bertram
 Description: A one-page block theme for learning sites, with light pages and dark, code-patterned heroes. Tutorials, workshops, learning paths and insights sit as anchored sections on one page, with full pages for detail. Pairs with Page Jump Assistant for an ask box and smooth jumps between sections, and with Learning Resources for tutorials and workshops. Designed to pair with the Learning Resources plugin, and ready for AI readers through semantic markup and structured data.
-Version: 0.1.15
+Version: 0.1.16
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 7.4
@@ -853,3 +853,27 @@ body.single-tutorial .cc-lesson-hero.cc-dark, body.single-workshop .cc-lesson-he
 	.site-header:not(.cc-lesson-bar) .pja-input { padding-right: 3.6rem; }
 	.cc-main-nav .wp-block-navigation__container { gap: 1.25rem; }
 }
+
+/* ---------- Iteration 13: guide sections, pattern examples, page title spacing ---------- */
+/* Plain pages (Page, Wide page): give the title room below the sticky header at every width. */
+body.page:not(.home) .wp-site-blocks > main { padding-top: var(--wp--preset--spacing--70) !important; }
+@media (max-width: 781px) {
+	body.page:not(.home) .wp-site-blocks > main { padding-top: var(--wp--preset--spacing--60) !important; padding-bottom: var(--wp--preset--spacing--60) !important; }
+}
+
+/* Guide sections are real <section> elements now, so the marker spacing moves to the section. */
+.cc-guide > .cc-guide-section { margin-top: var(--wp--preset--spacing--60); }
+.cc-guide-section > .cc-marker { margin-top: 0; }
+.cc-guide-section h2 { margin-top: .25rem; }
+
+/* Pattern examples: a framed, slightly tighter preview of each pattern. */
+.cc-guide-example { margin-block: 1.75rem; }
+.cc-guide-example__label { margin: 0 0 .6rem; font-size: var(--wp--preset--font-size--small); color: var(--wp--preset--color--muted); }
+.cc-guide-example__label strong { color: var(--wp--preset--color--contrast); }
+.cc-guide-example__frame { position: relative; overflow: hidden; border: 1px solid var(--wp--preset--color--border-strong); border-radius: var(--wp--custom--radius--lg, 14px); background: var(--wp--preset--color--base); box-shadow: 0 18px 40px -28px rgba(7, 20, 43, .45); }
+.cc-guide-example__frame > * { margin: 0 !important; max-width: none !important; width: auto !important; }
+.cc-guide-example__frame .alignfull, .cc-guide-example__frame .alignwide { margin-inline: 0 !important; max-width: none !important; width: auto !important; }
+.cc-guide-example__frame section.wp-block-group { padding: 2.25rem 1.75rem !important; min-height: 0 !important; }
+.cc-guide-example__frame h1 { font-size: clamp(1.75rem, 3.4vw, 2.4rem) !important; }
+.cc-guide-example__frame h2 { font-size: var(--wp--preset--font-size--x-large) !important; }
+@media (max-width: 600px) { .cc-guide-example__frame section.wp-block-group { padding: 1.5rem 1.1rem !important; } }
