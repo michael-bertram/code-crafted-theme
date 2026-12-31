@@ -76,7 +76,7 @@ echo $code_crafted_card( 'Going deeper', 'Full pages when needed', 'Sections giv
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"section","align":"full","anchor":"tutorials","className":"cc-section cc-section--tutorials","layout":{"type":"constrained","pjaKeywords":"tutorials, lessons, learning path, modules, courses"} -->
+<!-- wp:group {"tagName":"section","align":"full","anchor":"tutorials","className":"cc-section cc-section--tutorials","layout":{"type":"constrained"},"pjaKeywords":"tutorials, lessons, learning path, modules, courses"} -->
 <section id="tutorials" class="wp-block-group alignfull cc-section cc-section--tutorials"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"cc-marker"} -->
 <p class="cc-marker"><span>02</span>Tutorials</p>
@@ -100,7 +100,7 @@ echo $code_crafted_card( 'Going deeper', 'Full pages when needed', 'Sections giv
 <!-- /wp:query --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"section","align":"full","anchor":"workshops","className":"cc-section cc-section--workshops cc-dark","layout":{"type":"constrained","pjaKeywords":"workshops, live sessions, events, register, booking, seats"} -->
+<!-- wp:group {"tagName":"section","align":"full","anchor":"workshops","className":"cc-section cc-section--workshops cc-dark","layout":{"type":"constrained"},"pjaKeywords":"workshops, live sessions, events, register, booking, seats"} -->
 <section id="workshops" class="wp-block-group alignfull cc-section cc-section--workshops cc-dark"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"cc-marker"} -->
 <p class="cc-marker"><span>03</span>Workshops</p>
@@ -124,7 +124,7 @@ echo $code_crafted_card( 'Going deeper', 'Full pages when needed', 'Sections giv
 <!-- /wp:query --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"section","align":"full","anchor":"insights","className":"cc-section cc-section--insights","layout":{"type":"constrained","pjaKeywords":"insights, articles, blog, posts, news"} -->
+<!-- wp:group {"tagName":"section","align":"full","anchor":"insights","className":"cc-section cc-section--insights","layout":{"type":"constrained"},"pjaKeywords":"insights, articles, blog, posts, news"} -->
 <section id="insights" class="wp-block-group alignfull cc-section cc-section--insights"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"cc-marker"} -->
 <p class="cc-marker"><span>04</span>Insights</p>
@@ -146,7 +146,7 @@ echo $code_crafted_card( 'Going deeper', 'Full pages when needed', 'Sections giv
 <!-- /wp:query --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"section","align":"full","anchor":"ai","className":"cc-section cc-section--ai cc-dark","layout":{"type":"constrained","pjaKeywords":"AI, agents, llms.txt, structured data, MCP, code assistant, connector"} -->
+<!-- wp:group {"tagName":"section","align":"full","anchor":"ai","className":"cc-section cc-section--ai cc-dark","layout":{"type":"constrained"},"pjaKeywords":"AI, agents, llms.txt, structured data, MCP, code assistant, connector"} -->
 <section id="ai" class="wp-block-group alignfull cc-section cc-section--ai cc-dark"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"cc-marker"} -->
 <p class="cc-marker"><span>05</span>AI and agents</p>
@@ -170,7 +170,7 @@ echo $code_crafted_card( 'AI connector', 'Your AI provider', 'The AI features us
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"section","align":"full","anchor":"customise","className":"cc-section cc-section--customise","layout":{"type":"constrained","pjaKeywords":"customise, styles, colours, fonts, dark mode, patterns, templates"} -->
+<!-- wp:group {"tagName":"section","align":"full","anchor":"customise","className":"cc-section cc-section--customise","layout":{"type":"constrained"},"pjaKeywords":"customise, styles, colours, fonts, dark mode, patterns, templates"} -->
 <section id="customise" class="wp-block-group alignfull cc-section cc-section--customise"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"cc-marker"} -->
 <p class="cc-marker"><span>06</span>Make it yours</p>
